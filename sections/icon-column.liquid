@@ -1,0 +1,462 @@
+<section
+  class="icon-column"
+  data-section-id="{{ section.id }}"
+  data-section-type="icon-column"
+  style="background: {{ section.settings.background_color }};"
+>
+  <div class="icon-column-container" style="max-width: {{ section.settings.container_width }}px; margin: 0 auto; padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;">
+    
+    {% if section.settings.heading != blank %}
+      <h2 class="icon-column-heading" style="
+        font-size: {{ section.settings.heading_size }}px;
+        color: {{ section.settings.heading_color }};
+        font-weight: {{ section.settings.heading_weight }};
+        line-height: {{ section.settings.heading_line_height }};
+        letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+        text-align: {{ section.settings.heading_alignment }};
+        margin: {{ section.settings.heading_margin }};
+      ">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    <div class="icon-column-grid" style="
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: {{ section.settings.column_gap }}px;
+      margin-top: {{ section.settings.icons_margin_top }}px;
+    ">
+      {% for block in section.blocks %}
+        <div class="icon-column-item" {{ block.shopify_attributes }} style="text-align: center;">
+          <div class="icon-wrapper" style="
+            width: {{ section.settings.icon_size }}px;
+            height: {{ section.settings.icon_size }}px;
+            background: {{ section.settings.icon_bg_color }};
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto {{ section.settings.icon_margin_bottom }}px;
+          ">
+            {% if block.settings.icon_svg != blank %}
+              <div style="width: {{ section.settings.icon_inner_size }}px; height: {{ section.settings.icon_inner_size }}px; display: flex; align-items: center; justify-content: center;">
+                {{ block.settings.icon_svg }}
+              </div>
+            {% elsif block.settings.icon_image != blank %}
+              <img src="{{ block.settings.icon_image | img_url: '100x100' }}" alt="{{ block.settings.text | escape }}" style="width: {{ section.settings.icon_inner_size }}px; height: {{ section.settings.icon_inner_size }}px; object-fit: contain;">
+            {% else %}
+              <svg width="{{ section.settings.icon_inner_size }}" height="{{ section.settings.icon_inner_size }}" viewBox="0 0 24 24" fill="none" stroke="{{ section.settings.icon_color }}" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            {% endif %}
+          </div>
+          
+          {% if block.settings.text != blank %}
+            <div class="icon-text" style="
+              font-size: {{ section.settings.text_size }}px;
+              color: {{ section.settings.text_color }};
+              font-weight: {{ section.settings.text_weight }};
+              line-height: {{ section.settings.text_line_height }};
+              letter-spacing: {{ section.settings.text_letter_spacing }}px;
+            ">
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .icon-column-grid {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr) !important;
+    }
+    #shopify-section-{{ section.id }} .icon-column-container {
+      padding-left: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-right: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-top: {{ section.settings.mobile_padding_top }}px !important;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px !important;
+    }
+  }
+  
+  .icon-column-item {
+    transition: transform 0.3s ease;
+  }
+  
+  .icon-column-item:hover {
+    transform: translateY(-5px);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Icon Column",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap Between Columns (px)",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f3f8"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean. Safe. Effective."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "default": "1.2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "heading_margin",
+      "label": "Heading Margin",
+      "default": "0 0 40px 0",
+      "info": "Format: top right bottom left (e.g., 0 0 40px 0)"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing (px)",
+      "min": -3,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Circle Size (px)",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "icon_inner_size",
+      "label": "Icon Inner Size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon Background Color",
+      "default": "#e8e4ed"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color (for default icon)",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_bottom",
+      "label": "Icon Margin Bottom (px)",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "icons_margin_top",
+      "label": "Icons Section Margin Top (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Text Settings"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Font Size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "text_weight",
+      "label": "Text Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "text_line_height",
+      "label": "Text Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "text_letter_spacing",
+      "label": "Text Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Padding Horizontal (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_item",
+      "name": "Icon Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Feature Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image"
+        },
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG Code",
+          "info": "Paste SVG code here for custom icons. This takes priority over icon image."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon Column",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Plant Based"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Gluten Free"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Peanut Free"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Non-GMO"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Wheat Free"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Dairy Free"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Vegetarian"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "text": "Corn Free"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

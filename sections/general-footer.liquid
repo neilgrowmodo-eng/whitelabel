@@ -1,0 +1,1344 @@
+{% assign border_class = '' %}
+{% if settings.background-color == settings.footer-background-color %}
+  {% unless settings.body_background_image or settings.footer_background_image %}
+    {% assign border_class = 'default' %}
+  {% endunless %}
+{% endif %}
+
+<div
+  class="footer-wrapper {{ border_class }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="static-footer"
+  style="background: {{ section.settings.footer_background }};"
+>
+  <footer class="main-footer-redesign">
+    <div class="footer-container" style="
+      max-width: {{ section.settings.container_width }}px;
+      margin: 0 auto;
+      padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;
+    ">
+      
+      <div class="footer-main-content" style="
+        display: grid;
+        grid-template-columns: 60% 1fr;
+        gap: {{ section.settings.columns_gap }}px;
+        margin-bottom: {{ section.settings.main_content_margin_bottom }}px;
+      ">
+        
+        <div class="footer-logo-section">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url: width: 800 }}" alt="{{ shop.name }}" style="
+              max-width: {{ section.settings.logo_max_width }}px;
+              height: auto;
+              display: block; 
+              margin-bottom: {{ section.settings.logo_margin_bottom }}px;
+            ">
+          {% elsif section.settings.show_text_logo %}
+            <div class="footer-text-logo" style="
+              font-size: {{ section.settings.text_logo_size }}px;
+              color: {{ section.settings.text_logo_color }};
+              font-weight: {{ section.settings.text_logo_weight }};
+              margin-bottom: {{ section.settings.logo_margin_bottom }}px;
+            ">
+              {{ shop.name }}
+            </div>
+          {% endif %}
+
+          {% if section.settings.address != blank %}
+            <div class="footer-address-section" style="margin-bottom: {{ section.settings.address_margin_bottom }}px;">
+              {% if section.settings.address_heading != blank %}
+                <div class="address-heading" style="
+                  font-size: {{ section.settings.address_heading_size }}px;
+                  color: {{ section.settings.address_heading_color }};
+                  font-weight: {{ section.settings.address_heading_weight }};
+                  margin-bottom: {{ section.settings.address_heading_margin_bottom }}px;
+                ">
+                  {{ section.settings.address_heading }}
+                </div>
+              {% endif %}
+              <div class="footer-address" style="
+                font-size: {{ section.settings.address_size }}px;
+                color: {{ section.settings.address_color }};
+                font-weight: {{ section.settings.address_weight }};
+                line-height: {{ section.settings.address_line_height }};
+              ">
+                {{ section.settings.address }}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.show_contact %}
+            <div class="footer-contact" style="margin-bottom: {{ section.settings.contact_margin_bottom }}px;">
+              {% if section.settings.contact_heading != blank %}
+                <div class="contact-heading" style="
+                  font-size: {{ section.settings.contact_heading_size }}px;
+                  color: {{ section.settings.contact_heading_color }};
+                  font-weight: {{ section.settings.contact_heading_weight }};
+                  margin-bottom: {{ section.settings.contact_heading_margin_bottom }}px;
+                ">
+                  {{ section.settings.contact_heading }}
+                </div>
+              {% endif %}
+
+              {% if section.settings.phone != blank %}
+                <div class="footer-phone" style="
+                  font-size: {{ section.settings.contact_info_size }}px;
+                  color: {{ section.settings.contact_info_color }};
+                  font-weight: {{ section.settings.contact_info_weight }};
+                  line-height: {{ section.settings.contact_info_line_height }};
+                  margin-bottom: {{ section.settings.contact_info_spacing }}px;
+                ">
+                  {{ section.settings.phone }}
+                </div>
+              {% endif %}
+
+              {% if section.settings.email != blank %}
+                <a href="mailto:{{ section.settings.email }}" class="footer-email" style="
+                  font-size: {{ section.settings.contact_info_size }}px;
+                  color: {{ section.settings.contact_info_color }};
+                  font-weight: {{ section.settings.contact_info_weight }};
+                  line-height: {{ section.settings.contact_info_line_height }};
+                  text-decoration: {{ section.settings.email_underline }};
+                  display: block;
+                ">
+                  {{ section.settings.email }}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if section.settings.show_social_icons %}
+            <div class="footer-social-icons" style="
+              display: flex;
+              gap: {{ section.settings.social_icons_gap }}px;
+              align-items: center;
+            ">
+              {% if settings.social_facebook_url != blank %}
+                <a href="{{ settings.social_facebook_url }}" target="_blank" rel="noopener" style="
+                  width: {{ section.settings.social_icon_size }}px;
+                  height: {{ section.settings.social_icon_size }}px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: {{ section.settings.social_icon_bg }};
+                  border-radius: {{ section.settings.social_icon_radius }}px;
+                  color: {{ section.settings.social_icon_color }};
+                  transition: all 0.3s ease;
+                ">
+                  <svg width="{{ section.settings.social_icon_svg_size }}" height="{{ section.settings.social_icon_svg_size }}" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+              {% endif %}
+
+              {% if settings.social_instagram_url != blank %}
+                <a href="{{ settings.social_instagram_url }}" target="_blank" rel="noopener" style="
+                  width: {{ section.settings.social_icon_size }}px;
+                  height: {{ section.settings.social_icon_size }}px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: {{ section.settings.social_icon_bg }};
+                  border-radius: {{ section.settings.social_icon_radius }}px;
+                  color: {{ section.settings.social_icon_color }};
+                  transition: all 0.3s ease;
+                ">
+                  <svg width="{{ section.settings.social_icon_svg_size }}" height="{{ section.settings.social_icon_svg_size }}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+              {% endif %}
+
+              {% if settings.social_twitter_url != blank %}
+                <a href="{{ settings.social_twitter_url }}" target="_blank" rel="noopener" style="
+                  width: {{ section.settings.social_icon_size }}px;
+                  height: {{ section.settings.social_icon_size }}px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: {{ section.settings.social_icon_bg }};
+                  border-radius: {{ section.settings.social_icon_radius }}px;
+                  color: {{ section.settings.social_icon_color }};
+                  transition: all 0.3s ease;
+                ">
+                  <svg width="{{ section.settings.social_icon_svg_size }}" height="{{ section.settings.social_icon_svg_size }}" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+              {% endif %}
+
+              {% if settings.social_pinterest_url != blank %}
+                <a href="{{ settings.social_pinterest_url }}" target="_blank" rel="noopener" style="
+                  width: {{ section.settings.social_icon_size }}px;
+                  height: {{ section.settings.social_icon_size }}px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: {{ section.settings.social_icon_bg }};
+                  border-radius: {{ section.settings.social_icon_radius }}px;
+                  color: {{ section.settings.social_icon_color }};
+                  transition: all 0.3s ease;
+                ">
+                  <svg width="{{ section.settings.social_icon_svg_size }}" height="{{ section.settings.social_icon_svg_size }}" viewBox="0 0 24 24" fill="currentColor"><path d="M0 12c0 5.123 3.211 9.497 7.73 11.218-.11-.937-.227-2.482.025-3.566.217-.932 1.401-5.938 1.401-5.938s-.357-.715-.357-1.774c0-1.66.962-2.9 2.161-2.9 1.02 0 1.512.765 1.512 1.682 0 1.025-.653 2.557-.99 3.978-.281 1.189.597 2.159 1.769 2.159 2.123 0 3.756-2.239 3.756-5.471 0-2.861-2.056-4.86-4.991-4.86-3.398 0-5.393 2.549-5.393 5.184 0 1.027.395 2.127.889 2.726a.36.36 0 0 1 .083.343c-.091.378-.293 1.189-.332 1.355-.053.218-.173.265-.4.159-1.492-.694-2.424-2.875-2.424-4.627 0-3.769 2.737-7.229 7.892-7.229 4.144 0 7.365 2.953 7.365 6.899 0 4.117-2.595 7.431-6.199 7.431-1.211 0-2.348-.63-2.738-1.373 0 0-.599 2.282-.744 2.84-.282 1.084-1.064 2.456-1.549 3.235C9.584 23.815 10.77 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12z"/></svg>
+                </a>
+              {% endif %}
+
+              {% if settings.social_youtube_url != blank %}
+                <a href="{{ settings.social_youtube_url }}" target="_blank" rel="noopener" style="
+                  width: {{ section.settings.social_icon_size }}px;
+                  height: {{ section.settings.social_icon_size }}px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: {{ section.settings.social_icon_bg }};
+                  border-radius: {{ section.settings.social_icon_radius }}px;
+                  color: {{ section.settings.social_icon_color }};
+                  transition: all 0.3s ease;
+                ">
+                  <svg width="{{ section.settings.social_icon_svg_size }}" height="{{ section.settings.social_icon_svg_size }}" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="footer-links-grid" style="
+          display: grid;
+          grid-template-columns: repeat({{ section.settings.link_columns }}, 1fr);
+          gap: {{ section.settings.link_columns_gap }}px;
+        ">
+          {% for i in (1..4) %}
+            {% capture menu %}menu_{{ i }}{% endcapture %}
+            {% if menus[section.settings[menu]].links.size > 0 %}
+              <div class="footer-link-column">
+                {% if section.settings.show_menu_heading %}
+                  <h2 class="footer-link-heading" style="
+                    font-size: {{ section.settings.menu_heading_size }}px;
+                    color: {{ section.settings.menu_heading_color }};
+                    font-weight: {{ section.settings.menu_heading_weight }};
+                    margin-bottom: {{ section.settings.menu_heading_margin_bottom }}px;
+                  ">
+                    {{ menus[section.settings[menu]].title }}
+                  </h2>
+                {% endif %}
+
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                  {% for link in menus[section.settings[menu]].links %}
+                    <li style="margin-bottom: {{ section.settings.menu_link_spacing }}px;">
+                      <a href="{{ link.url }}" style="
+                        font-size: {{ section.settings.menu_link_size }}px;
+                        color: {{ section.settings.menu_link_color }};
+                        font-weight: {{ section.settings.menu_link_weight }};
+                        text-decoration: {{ section.settings.menu_link_underline }};
+                        line-height: {{ section.settings.menu_link_line_height }};
+                        display: block;
+                        transition: color 0.3s ease;
+                      ">
+                        {{ link.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="footer-divider" style="
+        width: 100%;
+        height: {{ section.settings.divider_height }}px;
+        background: {{ section.settings.divider_color }};
+        margin: {{ section.settings.divider_margin_top }}px 0 {{ section.settings.divider_margin_bottom }}px;
+      "></div>
+
+      <div class="footer-bottom" style="
+        display: flex;
+        justify-content: space-between;
+        align-items: {{ section.settings.footer_bottom_align }};
+        flex-wrap: wrap;
+        gap: {{ section.settings.footer_bottom_gap }}px;
+        margin-bottom: {{ section.settings.footer_bottom_margin_bottom }}px;
+      ">
+        <div class="footer-bottom-left">
+          {% capture year %}{{ "now" | date: "%Y" }}{% endcapture %}
+          <p style="
+            font-size: {{ section.settings.copyright_size }}px;
+            color: {{ section.settings.copyright_color }};
+            font-weight: {{ section.settings.copyright_weight }};
+            margin: 0 0 {{ section.settings.copyright_margin_bottom }}px 0;
+          ">
+            {{ section.settings.copyright_text | replace: '[year]', year | replace: '[shop_name]', shop.name }}
+          </p>
+
+          {% if section.settings.show_disclaimer %}
+            <p style="
+              font-size: {{ section.settings.disclaimer_size }}px;
+              color: {{ section.settings.disclaimer_color }};
+              font-weight: {{ section.settings.disclaimer_weight }};
+              line-height: {{ section.settings.disclaimer_line_height }};
+              margin: 0;
+              max-width: {{ section.settings.disclaimer_max_width }}px;
+            ">
+              {{ section.settings.disclaimer_text }}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="footer-bottom-right">
+          <div class="footer-bottom-links" style="
+            display: flex;
+            gap: {{ section.settings.bottom_links_gap }}px;
+            flex-wrap: wrap;
+            align-items: center;
+          ">
+            {% for i in (1..3) %}
+              {% capture link_text %}bottom_link_{{ i }}_text{% endcapture %}
+              {% capture link_url %}bottom_link_{{ i }}_url{% endcapture %}
+              {% if section.settings[link_text] != blank %}
+                <a href="{{ section.settings[link_url] }}" style="
+                  font-size: {{ section.settings.bottom_links_size }}px;
+                  color: {{ section.settings.bottom_links_color }};
+                  font-weight: {{ section.settings.bottom_links_weight }};
+                  text-decoration: {{ section.settings.bottom_links_underline }};
+                  transition: color 0.3s ease;
+                ">
+                  {{ section.settings[link_text] }}
+                </a>
+              {% endif %}
+            {% endfor %}
+
+            {% if section.settings.show_cookies_settings %}
+              <button type="button" style="
+                font-size: {{ section.settings.bottom_links_size }}px;
+                color: {{ section.settings.bottom_links_color }};
+                font-weight: {{ section.settings.bottom_links_weight }};
+                text-decoration: {{ section.settings.bottom_links_underline }};
+                background: none;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+                transition: color 0.3s ease;
+              ">
+                {{ section.settings.cookies_text }}
+              </button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if section.settings.show_fda_disclaimer %}
+        <div class="footer-fda-disclaimer" style="
+          width: 100%;
+          max-width: {{ section.settings.fda_disclaimer_max_width }}px;
+          margin: 0 auto;
+        ">
+          <div style="
+            padding: {{ section.settings.fda_disclaimer_padding }}px;
+            border: {{ section.settings.fda_disclaimer_border_width }}px solid {{ section.settings.fda_disclaimer_border_color }};
+            border-radius: {{ section.settings.fda_disclaimer_border_radius }}px;
+            background: {{ section.settings.fda_disclaimer_bg }};
+          ">
+            <p style="
+              font-size: {{ section.settings.fda_disclaimer_size }}px;
+              color: {{ section.settings.fda_disclaimer_color }};
+              font-weight: {{ section.settings.fda_disclaimer_weight }};
+              line-height: {{ section.settings.fda_disclaimer_line_height }};
+              margin: 0;
+              text-align: {{ section.settings.fda_disclaimer_align }};
+            ">
+              <strong>{{ section.settings.fda_disclaimer_text }}</strong>
+            </p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </footer>
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    .footer-main-content {
+      grid-template-columns: 1fr !important;
+      gap: 25px !important;
+    }
+    .footer-logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-links-grid {
+      grid-template-columns: 1fr !important;
+      gap: 25px !important;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start !important;
+    }
+  }
+
+  .footer-social-icons a:hover {
+    opacity: {{ section.settings.social_icon_hover_opacity }};
+    transform: translateY(-2px);
+  }
+
+  .footer-link-column a:hover {
+    color: {{ section.settings.menu_link_hover_color }} !important;
+  }
+
+  .footer-bottom-links a:hover,
+  .footer-bottom-links button:hover {
+    color: {{ section.settings.bottom_links_hover_color }} !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer Redesign",
+  "class": "footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Container Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "color_background",
+      "id": "footer_background",
+      "label": "Footer Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "label": "Gap Between Logo & Links (px)",
+      "min": 30,
+      "max": 120,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "main_content_margin_bottom",
+      "label": "Main Content Bottom Margin (px)",
+      "min": 20,
+      "max": 80,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "label": "Logo Max Width (px)",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_logo",
+      "label": "Show Text Logo (if no image)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "text_logo_size",
+      "label": "Text Logo Size (px)",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "text_logo_color",
+      "label": "Text Logo Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "text_logo_weight",
+      "label": "Text Logo Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "logo_margin_bottom",
+      "label": "Logo Margin Bottom (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Address"
+    },
+    {
+      "type": "text",
+      "id": "address_heading",
+      "label": "Address Heading",
+      "default": "Address:"
+    },
+    {
+      "type": "range",
+      "id": "address_heading_size",
+      "label": "Address Heading Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "address_heading_color",
+      "label": "Address Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "address_heading_weight",
+      "label": "Address Heading Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "address_heading_margin_bottom",
+      "label": "Address Heading Margin Bottom (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "Level 1, 12 Sample St, Sydney NSW 2000"
+    },
+    {
+      "type": "range",
+      "id": "address_size",
+      "label": "Address Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "address_color",
+      "label": "Address Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "address_weight",
+      "label": "Address Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "address_line_height",
+      "label": "Address Line Height",
+      "default": "1.6"
+    },
+    {
+      "type": "range",
+      "id": "address_margin_bottom",
+      "label": "Address Section Margin Bottom (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Contact Info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact",
+      "label": "Show Contact Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact Heading",
+      "default": "Contact:"
+    },
+    {
+      "type": "range",
+      "id": "contact_heading_size",
+      "label": "Contact Heading Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "contact_heading_color",
+      "label": "Contact Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "contact_heading_weight",
+      "label": "Contact Heading Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "contact_heading_margin_bottom",
+      "label": "Contact Heading Margin Bottom (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "1800 123 4567"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "info@relume.io"
+    },
+    {
+      "type": "range",
+      "id": "contact_info_size",
+      "label": "Contact Info Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "contact_info_color",
+      "label": "Contact Info Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "contact_info_weight",
+      "label": "Contact Info Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "contact_info_line_height",
+      "label": "Contact Info Line Height",
+      "default": "1.6"
+    },
+    {
+      "type": "range",
+      "id": "contact_info_spacing",
+      "label": "Spacing Between Contact Items (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "email_underline",
+      "label": "Email Underline",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "range",
+      "id": "contact_margin_bottom",
+      "label": "Contact Section Margin Bottom (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Social Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "Show Social Icons",
+      "default": true,
+      "info": "Set social links in Theme settings > Social media"
+    },
+    {
+      "type": "range",
+      "id": "social_icon_size",
+      "label": "Icon Background Size (px)",
+      "min": 30,
+      "max": 60,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "social_icon_svg_size",
+      "label": "Icon SVG Size (px)",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "social_icons_gap",
+      "label": "Gap Between Icons (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "social_icon_bg",
+      "label": "Icon Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_color",
+      "label": "Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "social_icon_radius",
+      "label": "Icon Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "social_icon_hover_opacity",
+      "label": "Icon Hover Opacity",
+      "min": 0.5,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Link Columns"
+    },
+    {
+      "type": "range",
+      "id": "link_columns",
+      "label": "Number of Link Columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "link_columns_gap",
+      "label": "Gap Between Link Columns (px)",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "checkbox",
+      "id": "show_menu_heading",
+      "label": "Show Menu Headings",
+      "default": false
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Link Column 1",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Link Column 2"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Link Column 3"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_4",
+      "label": "Link Column 4"
+    },
+    {
+      "type": "range",
+      "id": "menu_heading_size",
+      "label": "Menu Heading Size (px)",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "menu_heading_color",
+      "label": "Menu Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "menu_heading_weight",
+      "label": "Menu Heading Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "menu_heading_margin_bottom",
+      "label": "Menu Heading Margin Bottom (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "menu_link_size",
+      "label": "Menu Link Size (px)",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "menu_link_color",
+      "label": "Menu Link Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "menu_link_hover_color",
+      "label": "Menu Link Hover Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "menu_link_weight",
+      "label": "Menu Link Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "select",
+      "id": "menu_link_underline",
+      "label": "Menu Link Underline",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "menu_link_line_height",
+      "label": "Menu Link Line Height",
+      "default": "1.5"
+    },
+    {
+      "type": "range",
+      "id": "menu_link_spacing",
+      "label": "Spacing Between Links (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Divider"
+    },
+    {
+      "type": "range",
+      "id": "divider_height",
+      "label": "Divider Height (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "divider_margin_top",
+      "label": "Divider Margin Top (px)",
+      "min": 0,
+      "max": 60,
+      "step": 10,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "divider_margin_bottom",
+      "label": "Divider Margin Bottom (px)",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "select",
+      "id": "footer_bottom_align",
+      "label": "Vertical Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "range",
+      "id": "footer_bottom_gap",
+      "label": "Gap Between Left & Right (px)",
+      "min": 20,
+      "max": 80,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "footer_bottom_margin_bottom",
+      "label": "Space Below Copyright/Links (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "textarea",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© [year] Lantohealth. All rights reserved.",
+      "info": "Use [year] for current year, [shop_name] for shop name"
+    },
+    {
+      "type": "range",
+      "id": "copyright_size",
+      "label": "Copyright Size (px)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "copyright_color",
+      "label": "Copyright Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "copyright_weight",
+      "label": "Copyright Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "copyright_margin_bottom",
+      "label": "Copyright Margin Bottom (px)",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Disclaimer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_disclaimer",
+      "label": "Show Disclaimer",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Disclaimer Text",
+      "default": "Disclaimer: Everyone has a unique sinus microbiome and results may vary."
+    },
+    {
+      "type": "range",
+      "id": "disclaimer_size",
+      "label": "Disclaimer Size (px)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "disclaimer_color",
+      "label": "Disclaimer Color",
+      "default": "#999999"
+    },
+    {
+      "type": "range",
+      "id": "disclaimer_weight",
+      "label": "Disclaimer Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "disclaimer_line_height",
+      "label": "Disclaimer Line Height",
+      "default": "1.5"
+    },
+    {
+      "type": "range",
+      "id": "disclaimer_max_width",
+      "label": "Disclaimer Max Width (px)",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "FDA Disclaimer Box"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fda_disclaimer",
+      "label": "Show FDA Disclaimer",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "fda_disclaimer_text",
+      "label": "FDA Disclaimer Text",
+      "default": "Disclaimer: These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_size",
+      "label": "FDA Disclaimer Size (px)",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "fda_disclaimer_color",
+      "label": "FDA Disclaimer Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_weight",
+      "label": "FDA Disclaimer Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "fda_disclaimer_line_height",
+      "label": "FDA Disclaimer Line Height",
+      "default": "1.5"
+    },
+    {
+      "type": "select",
+      "id": "fda_disclaimer_align",
+      "label": "FDA Disclaimer Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_max_width",
+      "label": "FDA Disclaimer Max Width (px)",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_padding",
+      "label": "FDA Disclaimer Padding (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "color_background",
+      "id": "fda_disclaimer_bg",
+      "label": "FDA Disclaimer Background",
+      "default": "transparent"
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_border_width",
+      "label": "FDA Disclaimer Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "fda_disclaimer_border_color",
+      "label": "FDA Disclaimer Border Color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "fda_disclaimer_border_radius",
+      "label": "FDA Disclaimer Border Radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Bottom Links"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_1_text",
+      "label": "Link 1 Text",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_2_text",
+      "label": "Link 2 Text",
+      "default": "Terms of Service"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_3_text",
+      "label": "Link 3 Text"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cookies_settings",
+      "label": "Show Cookies Settings Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cookies_text",
+      "label": "Cookies Button Text",
+      "default": "Cookies Settings"
+    },
+    {
+      "type": "range",
+      "id": "bottom_links_size",
+      "label": "Bottom Links Size (px)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "bottom_links_color",
+      "label": "Bottom Links Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bottom_links_hover_color",
+      "label": "Bottom Links Hover Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "bottom_links_weight",
+      "label": "Bottom Links Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "select",
+      "id": "bottom_links_underline",
+      "label": "Bottom Links Underline",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "range",
+      "id": "bottom_links_gap",
+      "label": "Gap Between Bottom Links (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    }
+  ]
+}
+{% endschema %}

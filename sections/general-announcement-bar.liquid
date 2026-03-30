@@ -1,0 +1,599 @@
+{% assign show_on_homepage = section.settings.show_on_homepage %}
+{% assign show_on_collections = section.settings.show_on_collections %}
+{% assign show_on_products = section.settings.show_on_products %}
+
+{% assign should_display = false %}
+
+{% if template == 'index' and show_on_homepage %}
+  {% assign should_display = true %}
+{% elsif template contains 'collection' and show_on_collections %}
+  {% assign should_display = true %}
+{% elsif template contains 'product' and show_on_products %}
+  {% assign should_display = true %}
+{% endif %}
+
+{% if section.settings.show_on_all_pages %}
+  {% assign should_display = true %}
+{% endif %}
+
+{% if should_display and section.settings.enabled %}
+<div
+  class="announcement-bar"
+  data-section-id="{{ section.id }}"
+  data-section-type="announcement-bar"
+  style="
+    background: {{ section.settings.background_color }};
+    {% if section.settings.show_border %}
+    border-bottom: {{ section.settings.border_width }}px solid {{ section.settings.border_color }};
+    {% endif %}
+    position: {{ section.settings.position }};
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: {{ section.settings.padding_vertical }}px {{ section.settings.padding_horizontal }}px;
+    text-align: {{ section.settings.text_alignment }};
+  "
+>
+  <div class="announcement-bar-container" style="
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: {{ section.settings.content_justification }};
+    gap: {{ section.settings.content_gap }}px;
+    flex-wrap: wrap;
+  ">
+    
+    {% if section.settings.show_icon and section.settings.icon != blank %}
+      <div class="announcement-icon" style="
+        flex: 0 0 auto;
+        line-height: 0;
+      ">
+        <img 
+          src="{{ section.settings.icon | image_url: width: 200 }}" 
+          alt="Announcement icon"
+          width="{{ section.settings.icon_size }}"
+          height="{{ section.settings.icon_size }}"
+          style="
+            width: {{ section.settings.icon_size }}px;
+            height: {{ section.settings.icon_size }}px;
+            display: block;
+          "
+        >
+      </div>
+    {% endif %}
+
+    {% if section.settings.announcement_text != blank %}
+      <div class="announcement-text" style="
+        color: {{ section.settings.text_color }};
+        font-size: {{ section.settings.text_size }}px;
+        font-weight: {{ section.settings.text_weight }};
+        line-height: {{ section.settings.text_line_height }};
+        letter-spacing: {{ section.settings.text_letter_spacing }}px;
+        {% if section.settings.text_transform != 'none' %}
+        text-transform: {{ section.settings.text_transform }};
+        {% endif %}
+      ">
+        {{ section.settings.announcement_text }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_button and section.settings.button_text != blank %}
+      <a 
+        href="{{ section.settings.button_link }}" 
+        class="announcement-button"
+        style="
+          display: inline-block;
+          padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+          background: {{ section.settings.button_bg_color }};
+          color: {{ section.settings.button_text_color }};
+          font-size: {{ section.settings.button_font_size }}px;
+          font-weight: {{ section.settings.button_font_weight }};
+          letter-spacing: {{ section.settings.button_letter_spacing }}px;
+          border-radius: {{ section.settings.button_border_radius }}px;
+          border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+          text-decoration: none;
+          transition: all 0.3s ease;
+          white-space: nowrap;
+        "
+      >
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+
+    {% if section.settings.show_close_button %}
+      <button 
+        class="announcement-close"
+        onclick="this.closest('.announcement-bar').style.display='none';"
+        style="
+          background: transparent;
+          border: none;
+          color: {{ section.settings.close_button_color }};
+          font-size: {{ section.settings.close_button_size }}px;
+          cursor: pointer;
+          padding: 0;
+          margin-left: auto;
+          line-height: 1;
+          transition: opacity 0.3s ease;
+        "
+        aria-label="Close announcement"
+      >
+        ✕
+      </button>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .announcement-button:hover {
+    opacity: {{ section.settings.button_hover_opacity }};
+    transform: translateY(-1px);
+  }
+
+  .announcement-close:hover {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    .announcement-bar {
+      padding: {{ section.settings.mobile_padding_vertical }}px {{ section.settings.mobile_padding_horizontal }}px !important;
+    }
+    
+    .announcement-text {
+      font-size: {{ section.settings.mobile_text_size }}px !important;
+    }
+
+    .announcement-bar-container {
+      justify-content: center !important;
+    }
+  }
+</style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Display Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_all_pages",
+      "label": "Show on All Pages",
+      "default": false,
+      "info": "When enabled, announcement bar will show on all pages"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_homepage",
+      "label": "Show on Homepage",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_collections",
+      "label": "Show on Collection Pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_products",
+      "label": "Show on Product Pages",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "relative",
+          "label": "Relative"
+        },
+        {
+          "value": "sticky",
+          "label": "Sticky (stays on top)"
+        }
+      ],
+      "default": "relative"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Padding Top/Bottom (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Padding Left/Right (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Gap Between Elements (px)",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_justification",
+      "label": "Content Justification",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        },
+        {
+          "value": "space-between",
+          "label": "Space Between"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Background & Border"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#5BB8ED"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Bottom Border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border Width (px)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "rgba(0, 0, 0, 0.1)"
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon Image"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Announcement Text"
+    },
+    {
+      "type": "textarea",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Free shipping on 2 or more bottles anywhere in the US!"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_weight",
+      "label": "Text Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "text_line_height",
+      "label": "Text Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "text_letter_spacing",
+      "label": "Text Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical",
+      "label": "Mobile Padding Top/Bottom (px)",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Padding Left/Right (px)",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_size",
+      "label": "Mobile Text Size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show Button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Padding Top/Bottom (px)",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Padding Left/Right (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "label": "Button Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_hover_opacity",
+      "label": "Button Hover Opacity",
+      "min": 0.5,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.9
+    },
+    {
+      "type": "header",
+      "content": "Close Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close_button",
+      "label": "Show Close Button",
+      "default": false,
+      "info": "Allows users to dismiss the announcement bar"
+    },
+    {
+      "type": "color",
+      "id": "close_button_color",
+      "label": "Close Button Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "close_button_size",
+      "label": "Close Button Size (px)",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+

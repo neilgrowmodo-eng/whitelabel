@@ -1,0 +1,971 @@
+<header
+  class="custom-header {% if section.settings.header_position == 'sticky' %}is-sticky-header{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-section-type="custom-header"
+  data-shadow="{{ section.settings.header_shadow }}"
+  data-sticky-enabled="{{ section.settings.header_position }}"
+  style="
+    background: {{ section.settings.header_background }};
+    border-bottom: {{ section.settings.header_border_width }}px solid {{ section.settings.header_border_color }};
+    width: 100%;
+    {% if section.settings.header_position == 'sticky' %}
+    box-shadow: {{ section.settings.header_shadow }};
+    {% endif %}
+  "
+>
+  <div class="header-container" style="
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.header_padding_vertical }}px {{ section.settings.header_padding_horizontal }}px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: {{ section.settings.header_gap }}px;
+  ">
+    
+    <div class="header-logo" style="
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+    ">
+      {% if section.settings.logo != blank %}
+        <a href="{{ routes.root_url }}" style="display: block; line-height: 0;">
+          <img 
+            src="{{ section.settings.logo | image_url: width: 600 }}" 
+            alt="{{ shop.name }}"
+            width="{{ section.settings.logo_width }}"
+            height="auto"
+            loading="lazy"
+            style="
+              width: {{ section.settings.logo_width }}px;
+              height: auto;
+              display: block;
+            "
+          >
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}" style="
+          font-size: {{ section.settings.logo_text_size }}px;
+          font-weight: {{ section.settings.logo_text_weight }};
+          color: {{ section.settings.logo_text_color }};
+          text-decoration: none;
+          letter-spacing: {{ section.settings.logo_letter_spacing }}px;
+        ">
+          {{ shop.name }}
+        </a>
+      {% endif %}
+    </div>
+
+    <nav class="header-nav" style="
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: {{ section.settings.nav_alignment }};
+      gap: {{ section.settings.nav_gap }}px;
+    ">
+      {% for link in linklists[section.settings.menu].links %}
+        <div class="nav-item" style="position: relative;">
+          <a 
+            href="{{ link.url }}" 
+            class="nav-link"
+            style="
+              font-size: {{ section.settings.nav_font_size }}px;
+              font-weight: {{ section.settings.nav_font_weight }};
+              color: {{ section.settings.nav_color }};
+              text-decoration: none;
+              letter-spacing: {{ section.settings.nav_letter_spacing }}px;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: {{ section.settings.nav_link_padding }}px 0;
+              transition: color 0.3s ease;
+            "
+          >
+            {{ link.title }}
+            {% if link.links.size > 0 %}
+              <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.dropdown_icon_size }}" height="{{ section.settings.dropdown_icon_size }}" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="{{ section.settings.nav_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {% endif %}
+          </a>
+          
+          {% if link.links.size > 0 %}
+            <div class="dropdown-menu" style="
+              position: absolute;
+              top: calc(100% + {{ section.settings.dropdown_offset }}px);
+              left: 0;
+              background: {{ section.settings.dropdown_background }};
+              border: {{ section.settings.dropdown_border_width }}px solid {{ section.settings.dropdown_border_color }};
+              border-radius: {{ section.settings.dropdown_border_radius }}px;
+              padding: {{ section.settings.dropdown_padding }}px 0;
+              min-width: {{ section.settings.dropdown_min_width }}px;
+              opacity: 0;
+              visibility: hidden;
+              pointer-events: none;
+              transition: opacity 0.3s ease, visibility 0.3s ease;
+              box-shadow: {{ section.settings.dropdown_shadow }};
+              z-index: 1000;
+            ">
+              {% for child_link in link.links %}
+                <a 
+                  href="{{ child_link.url }}" 
+                  class="dropdown-link"
+                  style="
+                    display: block;
+                    padding: {{ section.settings.dropdown_item_padding_vertical }}px {{ section.settings.dropdown_item_padding_horizontal }}px;
+                    font-size: {{ section.settings.dropdown_font_size }}px;
+                    font-weight: {{ section.settings.dropdown_font_weight }};
+                    color: {{ section.settings.dropdown_color }};
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                  "
+                >
+                  {{ child_link.title }}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+
+    <div class="header-icons" style="
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: {{ section.settings.icon_gap }}px;
+    ">
+      {% if section.settings.show_search %}
+        <a 
+          href="{{ routes.search_url }}" 
+          class="header-icon"
+          aria-label="Search"
+          style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: {{ section.settings.icon_size }}px;
+            height: {{ section.settings.icon_size }}px;
+            transition: opacity 0.3s ease;
+          "
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.icon_size }}" height="{{ section.settings.icon_size }}" viewBox="0 0 24 24" fill="none">
+            <path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z" fill="{{ section.settings.icon_color }}"/>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_account %}
+        <a 
+          href="{{ routes.account_url }}" 
+          class="header-icon"
+          aria-label="Account"
+          style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: {{ section.settings.icon_size }}px;
+            height: {{ section.settings.icon_size }}px;
+            transition: opacity 0.3s ease;
+          "
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.icon_size }}" height="{{ section.settings.icon_size }}" viewBox="0 0 24 24" fill="none">
+            <path d="M5.57409 17.5593C6.62009 16.8339 7.65775 16.2774 8.68709 15.8898C9.71642 15.5021 10.8216 15.3083 12.0026 15.3083C13.1838 15.3083 14.2942 15.5036 15.3338 15.8943C16.3733 16.2851 17.4124 16.8401 18.4511 17.5593C19.1766 16.6553 19.6905 15.754 19.9928 14.8555C20.2952 13.9568 20.4463 13.005 20.4463 12C20.4463 9.60235 19.6382 7.59518 18.0218 5.97851C16.4055 4.36201 14.3986 3.55376 12.0011 3.55376C9.60375 3.55376 7.5965 4.36201 5.97934 5.97851C4.36234 7.59518 3.55384 9.60235 3.55384 12C3.55384 13.0047 3.70825 13.9558 4.01709 14.8535C4.32592 15.7512 4.84492 16.6531 5.57409 17.5593ZM11.9953 12.7918C11.0192 12.7918 10.1992 12.4581 9.53534 11.7908C8.87134 11.1233 8.53934 10.3028 8.53934 9.32926C8.53934 8.35576 8.87284 7.53585 9.53984 6.86951C10.207 6.20318 11.0287 5.87001 12.0048 5.87001C12.981 5.87001 13.801 6.20476 14.4648 6.87426C15.1288 7.54359 15.4608 8.36501 15.4608 9.33851C15.4608 10.3122 15.1273 11.1312 14.4603 11.7955C13.7932 12.4597 12.9715 12.7918 11.9953 12.7918ZM12.0083 22.1495C10.6162 22.1495 9.30309 21.8834 8.06909 21.3513C6.83492 20.8191 5.75609 20.0913 4.83259 19.168C3.90892 18.2445 3.181 17.1675 2.64884 15.937C2.11667 14.7067 1.85059 13.3919 1.85059 11.9928C1.85059 10.5983 2.11709 9.28693 2.65009 8.05876C3.18309 6.83043 3.91075 5.75518 4.83309 4.83301C5.75525 3.91068 6.83167 3.18201 8.06234 2.64701C9.293 2.11201 10.608 1.84451 12.0073 1.84451C13.4018 1.84451 14.7132 2.11201 15.9413 2.64701C17.1697 3.18201 18.2449 3.91068 19.1671 4.83301C20.0894 5.75518 20.8181 6.83085 21.3531 8.06001C21.8881 9.28918 22.1556 10.5998 22.1556 11.9918C22.1556 13.3839 21.8881 14.6973 21.3531 15.9318C20.8181 17.1664 20.0894 18.2448 19.1671 19.167C18.2449 20.0893 17.1693 20.817 15.9401 21.35C14.7109 21.883 13.4003 22.1495 12.0083 22.1495ZM12.0001 20.4463C12.9048 20.4463 13.7847 20.3169 14.6398 20.0583C15.4948 19.7994 16.3473 19.3427 17.1973 18.688C16.3433 18.092 15.4867 17.6407 14.6273 17.334C13.7678 17.0273 12.8921 16.874 12.0001 16.874C11.1081 16.874 10.2333 17.0273 9.37584 17.334C8.5185 17.6407 7.66284 18.092 6.80884 18.688C7.65884 19.3427 8.51034 19.7994 9.36334 20.0583C10.2165 20.3169 11.0954 20.4463 12.0001 20.4463ZM12.0001 11.22C12.5543 11.22 13.0077 11.0448 13.3603 10.6945C13.713 10.3442 13.8893 9.89068 13.8893 9.33401C13.8893 8.77735 13.713 8.32285 13.3603 7.97051C13.0077 7.61801 12.5543 7.44176 12.0001 7.44176C11.4459 7.44176 10.9925 7.61801 10.6398 7.97051C10.2872 8.32285 10.1108 8.77735 10.1108 9.33401C10.1108 9.89068 10.2872 10.3442 10.6398 10.6945C10.9925 11.0448 11.4459 11.22 12.0001 11.22Z" fill="{{ section.settings.icon_color }}"/>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_cart %}
+        <a 
+          href="{{ routes.cart_url }}" 
+          class="header-icon cart-icon"
+          aria-label="Cart"
+          style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: {{ section.settings.icon_size }}px;
+            height: {{ section.settings.icon_size }}px;
+            position: relative;
+            transition: opacity 0.3s ease;
+          "
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.icon_size }}" height="{{ section.settings.icon_size }}" viewBox="0 0 22 22" fill="none">
+            <path d="M1 1H2.30616C2.55218 1 2.67519 1 2.77418 1.04524C2.86142 1.08511 2.93535 1.14922 2.98715 1.22995C3.04593 1.32154 3.06333 1.44332 3.09812 1.68686L3.57143 5M3.57143 5L4.62332 12.7314C4.75681 13.7125 4.82355 14.2031 5.0581 14.5723C5.26478 14.8977 5.56108 15.1564 5.91135 15.3174C6.30886 15.5 6.80394 15.5 7.79411 15.5H16.352C17.2945 15.5 17.7658 15.5 18.151 15.3304C18.4905 15.1809 18.7818 14.9398 18.9923 14.6342C19.2309 14.2876 19.3191 13.8247 19.4955 12.8988L20.8191 5.94969C20.8812 5.62381 20.9122 5.46087 20.8672 5.3335C20.8278 5.22177 20.7499 5.12768 20.6475 5.06802C20.5308 5 20.365 5 20.0332 5H3.57143ZM9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM17 20C17 20.5523 16.5523 21 16 21C15.4477 21 15 20.5523 15 20C15 19.4477 15.4477 19 16 19C16.5523 19 17 19.4477 17 20Z" stroke="{{ section.settings.icon_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          {% if section.settings.show_cart_count %}
+            <span class="cart-count" style="
+              position: absolute;
+              top: {{ section.settings.cart_count_offset_y }}px;
+              right: {{ section.settings.cart_count_offset_x }}px;
+              background: {{ section.settings.cart_count_bg }};
+              color: {{ section.settings.cart_count_color }};
+              font-size: {{ section.settings.cart_count_font_size }}px;
+              font-weight: {{ section.settings.cart_count_font_weight }};
+              width: {{ section.settings.cart_count_size }}px;
+              height: {{ section.settings.cart_count_size }}px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              line-height: 1;
+            ">
+              {{ cart.item_count }}
+            </span>
+          {% endif %}
+        </a>
+      {% endif %}
+
+      <button 
+        class="mobile-menu-toggle"
+        aria-label="Toggle Menu"
+        style="
+          display: none;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          width: {{ section.settings.icon_size }}px;
+          height: {{ section.settings.icon_size }}px;
+        "
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.icon_size }}" height="{{ section.settings.icon_size }}" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="{{ section.settings.icon_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" style="
+    display: none;
+    background: {{ section.settings.mobile_menu_background }};
+    border-top: {{ section.settings.header_border_width }}px solid {{ section.settings.header_border_color }};
+    padding: {{ section.settings.mobile_menu_padding }}px {{ section.settings.header_padding_horizontal }}px;
+  ">
+    <nav class="mobile-nav">
+      {% for link in linklists[section.settings.menu].links %}
+        <div class="mobile-nav-item">
+          <a 
+            href="{{ link.url }}"
+            style="
+              display: block;
+              padding: {{ section.settings.mobile_nav_padding }}px 0;
+              font-size: {{ section.settings.mobile_nav_font_size }}px;
+              font-weight: {{ section.settings.mobile_nav_font_weight }};
+              color: {{ section.settings.nav_color }};
+              text-decoration: none;
+              border-bottom: 1px solid {{ section.settings.mobile_nav_divider }};
+            "
+          >
+            {{ link.title }}
+          </a>
+          {% if link.links.size > 0 %}
+            <div class="mobile-submenu" style="padding-left: 20px;">
+              {% for child_link in link.links %}
+                <a 
+                  href="{{ child_link.url }}"
+                  style="
+                    display: block;
+                    padding: {{ section.settings.mobile_nav_padding }}px 0;
+                    font-size: {{ section.settings.mobile_nav_font_size }}px;
+                    color: {{ section.settings.dropdown_color }};
+                    text-decoration: none;
+                  "
+                >
+                  {{ child_link.title }}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {% if section.settings.header_position == 'sticky' %}
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 999 !important;
+    {% else %}
+    position: relative !important;
+    {% endif %}
+  }
+
+  .custom-header {
+    position: relative;
+    left: 0;
+    right: 0;
+    width: 100%;
+    {% if section.settings.header_position == 'sticky' %}
+    transition: box-shadow 0.3s ease;
+    {% endif %}
+  }
+
+  .custom-header.is-sticky-header {
+    position: relative !important;
+  }
+
+  .custom-header .nav-item {
+    position: relative;
+  }
+
+  .custom-header .nav-item:hover .nav-link {
+    color: {{ section.settings.nav_hover_color }};
+  }
+
+  .custom-header .nav-item:hover .dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .custom-header .dropdown-link:hover {
+    background: {{ section.settings.dropdown_hover_bg }};
+    color: {{ section.settings.dropdown_hover_color }};
+  }
+
+  .custom-header .header-icon:hover {
+    opacity: {{ section.settings.icon_hover_opacity }};
+  }
+
+  @media (max-width: 768px) {
+    .custom-header .header-nav {
+      display: none !important;
+    }
+
+    .custom-header .mobile-menu-toggle {
+      display: block !important;
+    }
+
+    .custom-header .mobile-menu.active {
+      display: block !important;
+    }
+
+    .custom-header .header-icons .header-icon:not(.cart-icon):not(.mobile-menu-toggle) {
+      {% if section.settings.hide_icons_mobile %}
+      display: none !important;
+      {% endif %}
+    }
+
+    .custom-header .header-container {
+      padding-left: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-right: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-top: {{ section.settings.mobile_padding_vertical }}px !important;
+      padding-bottom: {{ section.settings.mobile_padding_vertical }}px !important;
+    }
+
+    .custom-header .mobile-menu {
+      padding-left: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-right: {{ section.settings.mobile_padding_horizontal }}px !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const header = document.querySelector('.custom-header');
+    const toggleBtn = document.querySelector('.mobile-menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    if (toggleBtn && mobileMenu) {
+      toggleBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('active');
+      });
+    }
+
+    if (header && header.getAttribute('data-sticky-enabled') === 'sticky') {
+      const sectionWrapper = document.getElementById('shopify-section-{{ section.id }}');
+      const shadowValue = header.getAttribute('data-shadow') || '0 2px 8px rgba(0,0,0,0.08)';
+      
+      if (sectionWrapper) {
+        sectionWrapper.style.position = 'sticky';
+        sectionWrapper.style.top = '0';
+        sectionWrapper.style.zIndex = '999';
+        
+        window.addEventListener('scroll', function() {
+          const scrolled = window.pageYOffset || document.documentElement.scrollTop;
+          
+          if (scrolled > 50) {
+            header.style.boxShadow = shadowValue;
+          } else {
+            const borderWidth = parseInt(header.style.borderBottomWidth) || 1;
+            if (borderWidth === 0) {
+              header.style.boxShadow = 'none';
+            } else {
+              header.style.boxShadow = '';
+            }
+          }
+        });
+      }
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "header_padding_vertical",
+      "label": "Header Padding Vertical (px)",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "header_padding_horizontal",
+      "label": "Header Padding Horizontal (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "header_gap",
+      "label": "Gap Between Sections (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "header_position",
+      "label": "Header Position",
+      "options": [
+        {
+          "value": "relative",
+          "label": "Static"
+        },
+        {
+          "value": "sticky",
+          "label": "Sticky"
+        }
+      ],
+      "default": "sticky"
+    },
+    {
+      "type": "header",
+      "content": "Header Background & Border"
+    },
+    {
+      "type": "color_background",
+      "id": "header_background",
+      "label": "Header Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "header_border_width",
+      "label": "Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "header_border_color",
+      "label": "Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "text",
+      "id": "header_shadow",
+      "label": "Header Shadow (Sticky)",
+      "default": "0 2px 8px rgba(0,0,0,0.08)",
+      "info": "CSS box-shadow value for sticky header"
+    },
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Width (px)",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "logo_text_size",
+      "label": "Text Logo Font Size (px)",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "default": 24,
+      "info": "Only applies if no logo image is uploaded"
+    },
+    {
+      "type": "range",
+      "id": "logo_text_weight",
+      "label": "Text Logo Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "color",
+      "id": "logo_text_color",
+      "label": "Text Logo Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "logo_letter_spacing",
+      "label": "Text Logo Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Navigation Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "nav_alignment",
+      "label": "Navigation Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "nav_gap",
+      "label": "Gap Between Nav Items (px)",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "label": "Nav Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "nav_font_weight",
+      "label": "Nav Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "nav_color",
+      "label": "Nav Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "nav_hover_color",
+      "label": "Nav Hover Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "range",
+      "id": "nav_letter_spacing",
+      "label": "Nav Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "nav_link_padding",
+      "label": "Nav Link Padding (px)",
+      "default": "8",
+      "info": "Vertical padding for hover area"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_icon_size",
+      "label": "Dropdown Arrow Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Dropdown Menu"
+    },
+    {
+      "type": "color_background",
+      "id": "dropdown_background",
+      "label": "Dropdown Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_border_width",
+      "label": "Dropdown Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "dropdown_border_color",
+      "label": "Dropdown Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_border_radius",
+      "label": "Dropdown Border Radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "dropdown_padding",
+      "label": "Dropdown Padding (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "dropdown_min_width",
+      "label": "Dropdown Min Width (px)",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "dropdown_offset",
+      "label": "Dropdown Offset (px)",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 10,
+      "info": "Distance dropdown appears below nav item"
+    },
+    {
+      "type": "text",
+      "id": "dropdown_shadow",
+      "label": "Dropdown Shadow",
+      "default": "0 4px 12px rgba(0,0,0,0.1)",
+      "info": "CSS box-shadow value"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_item_padding_vertical",
+      "label": "Dropdown Item Padding Vertical (px)",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "dropdown_item_padding_horizontal",
+      "label": "Dropdown Item Padding Horizontal (px)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "dropdown_font_size",
+      "label": "Dropdown Font Size (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "dropdown_font_weight",
+      "label": "Dropdown Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "dropdown_color",
+      "label": "Dropdown Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_hover_bg",
+      "label": "Dropdown Hover Background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_hover_color",
+      "label": "Dropdown Hover Text Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "header",
+      "content": "Header Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Account Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size (px)",
+      "min": 18,
+      "max": 32,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "icon_gap",
+      "label": "Gap Between Icons (px)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "icon_hover_opacity",
+      "label": "Icon Hover Opacity",
+      "min": 0.5,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "type": "header",
+      "content": "Cart Count Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_count",
+      "label": "Show Cart Count",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "cart_count_size",
+      "label": "Badge Size (px)",
+      "min": 16,
+      "max": 28,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "cart_count_font_size",
+      "label": "Badge Font Size (px)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "cart_count_font_weight",
+      "label": "Badge Font Weight",
+      "min": 400,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "color",
+      "id": "cart_count_bg",
+      "label": "Badge Background",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "color",
+      "id": "cart_count_color",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "cart_count_offset_x",
+      "label": "Badge Offset X (px)",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "default": -4
+    },
+    {
+      "type": "range",
+      "id": "cart_count_offset_y",
+      "label": "Badge Offset Y (px)",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "default": -4
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "color_background",
+      "id": "mobile_menu_background",
+      "label": "Mobile Menu Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_padding",
+      "label": "Mobile Menu Padding (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_nav_font_size",
+      "label": "Mobile Nav Font Size (px)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_nav_font_weight",
+      "label": "Mobile Nav Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "mobile_nav_padding",
+      "label": "Mobile Nav Item Padding (px)",
+      "default": "12"
+    },
+    {
+      "type": "color",
+      "id": "mobile_nav_divider",
+      "label": "Mobile Nav Divider Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_icons_mobile",
+      "label": "Hide Search & Account on Mobile",
+      "default": true,
+      "info": "Cart icon will always show"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Padding Horizontal (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical",
+      "label": "Mobile Padding Vertical (px)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    }
+  ]
+}
+{% endschema %}
+

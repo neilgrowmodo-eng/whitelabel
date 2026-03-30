@@ -1,0 +1,1098 @@
+<section
+  class="testimonial-slider"
+  data-section-id="{{ section.id }}"
+  data-section-type="testimonial-slider"
+  style="background: {{ section.settings.background_gradient }}; overflow: hidden;"
+>
+  <div class="testimonial-slider-container" style="max-width: {{ section.settings.container_width }}px; margin: 0 auto; padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;">
+    
+    {% if section.settings.heading != blank %}
+      <h2 class="testimonial-heading" style="
+        font-size: {{ section.settings.heading_size }}px;
+        color: {{ section.settings.heading_color }};
+        font-weight: {{ section.settings.heading_weight }};
+        line-height: {{ section.settings.heading_line_height }};
+        letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+        margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+        text-align: {{ section.settings.text_alignment }};
+      ">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <div class="testimonial-subheading" style="
+        font-size: {{ section.settings.subheading_size }}px;
+        color: {{ section.settings.subheading_color }};
+        font-weight: {{ section.settings.subheading_weight }};
+        line-height: {{ section.settings.subheading_line_height }};
+        letter-spacing: {{ section.settings.subheading_letter_spacing }}px;
+        margin-bottom: {{ section.settings.subheading_margin_bottom }}px;
+        text-align: {{ section.settings.text_alignment }};
+      ">
+        {{ section.settings.subheading }}
+      </div>
+    {% endif %}
+
+    <div class="testimonial-swiper-wrapper" style="position: relative; margin-bottom: {{ section.settings.slider_margin_bottom }}px;">
+      <div class="swiper testimonial-swiper-{{ section.id }}" style="overflow: visible;">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide" {{ block.shopify_attributes }}>
+              <div class="testimonial-card" style="
+                background: {{ block.settings.card_background }};
+                border-radius: {{ section.settings.card_border_radius }}px;
+                padding: {{ section.settings.card_padding }}px;
+                text-align: {{ section.settings.card_text_alignment }};
+                transition: opacity 0.3s ease;
+              ">
+                {% if section.settings.show_stars %}
+                  <div class="testimonial-stars" style="
+                    display: flex;
+                    justify-content: {{ section.settings.card_text_alignment }};
+                    gap: {{ section.settings.star_gap }}px;
+                    margin-bottom: {{ section.settings.stars_margin_bottom }}px;
+                  ">
+                    {% for i in (1..5) %}
+                      <span style="color: {{ section.settings.star_color }}; font-size: {{ section.settings.star_size }}px;">★</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.quote != blank %}
+                  <div class="testimonial-quote" style="
+                    font-size: {{ section.settings.quote_size }}px;
+                    color: {{ section.settings.quote_color }};
+                    font-weight: {{ section.settings.quote_weight }};
+                    line-height: {{ section.settings.quote_line_height }};
+                    letter-spacing: {{ section.settings.quote_letter_spacing }}px;
+                    margin-bottom: {{ section.settings.quote_margin_bottom }}px;
+                  ">
+                    {{ block.settings.quote }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.author_name != blank %}
+                  <div class="testimonial-author" style="
+                    font-size: {{ section.settings.author_size }}px;
+                    color: {{ section.settings.author_color }};
+                    font-weight: {{ section.settings.author_weight }};
+                    letter-spacing: {{ section.settings.author_letter_spacing }}px;
+                    margin-bottom: {{ section.settings.author_margin_bottom }}px;
+                  ">
+                    {{ block.settings.author_name }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.author_title != blank %}
+                  <div class="testimonial-title" style="
+                    font-size: {{ section.settings.title_size }}px;
+                    color: {{ section.settings.title_color }};
+                    font-weight: {{ section.settings.title_weight }};
+                    line-height: {{ section.settings.title_line_height }};
+                    letter-spacing: {{ section.settings.title_letter_spacing }}px;
+                  ">
+                    {{ block.settings.author_title }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if section.settings.show_navigation_arrows %}
+      <div class="testimonial-navigation" style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: {{ section.settings.nav_gap }}px;
+        margin-top: {{ section.settings.nav_margin_top }}px;
+      ">
+        <button class="swiper-button-prev-{{ section.id }}" style="
+          background: {{ section.settings.nav_bg_color }};
+          border: {{ section.settings.nav_border_width }}px solid {{ section.settings.nav_border_color }};
+          border-radius: {{ section.settings.nav_border_radius }}px;
+          width: {{ section.settings.nav_button_size }}px;
+          height: {{ section.settings.nav_button_size }}px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          padding: 0;
+        " aria-label="Previous testimonial">
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.nav_icon_size }}" height="{{ section.settings.nav_icon_size }}" viewBox="0 0 9 16" fill="none">
+            <path d="M0.666992 7.73584C0.666992 7.61078 0.704826 7.51057 0.811523 7.40381L7.40332 0.811035C7.51254 0.701865 7.61124 0.66653 7.72754 0.666504C7.84385 0.666504 7.94255 0.701925 8.05176 0.811035C8.1558 0.915081 8.1962 1.01755 8.19629 1.15186C8.19629 1.2864 8.15592 1.38949 8.05176 1.49365L8.05078 1.49463L2.3125 7.26514L1.84375 7.73682L8.08496 13.978C8.18862 14.0817 8.21778 14.1703 8.21387 14.2778C8.20927 14.4035 8.1665 14.5117 8.05176 14.6265C7.9476 14.7306 7.84547 14.771 7.71094 14.771C7.57643 14.771 7.47427 14.7306 7.37012 14.6265L0.811523 8.06787C0.704765 7.96111 0.66703 7.86088 0.666992 7.73584Z" fill="{{ section.settings.nav_icon_color }}" stroke="{{ section.settings.nav_icon_color }}" stroke-width="1.33333"/>
+          </svg>
+        </button>
+
+        <button class="swiper-button-next-{{ section.id }}" style="
+          background: {{ section.settings.nav_bg_color }};
+          border: {{ section.settings.nav_border_width }}px solid {{ section.settings.nav_border_color }};
+          border-radius: {{ section.settings.nav_border_radius }}px;
+          width: {{ section.settings.nav_button_size }}px;
+          height: {{ section.settings.nav_button_size }}px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          padding: 0;
+        " aria-label="Next testimonial">
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.nav_icon_size }}" height="{{ section.settings.nav_icon_size }}" viewBox="0 0 9 16" fill="none">
+            <path d="M8.21387 7.70215C8.21387 7.82721 8.17603 7.92742 8.06934 8.03418L1.47754 14.627C1.36832 14.7361 1.26962 14.7715 1.15332 14.7715C1.03701 14.7715 0.938314 14.7361 0.829102 14.627C0.725055 14.5229 0.684664 14.4204 0.68457 14.2861C0.68457 14.1516 0.724935 14.0485 0.829102 13.9443L0.830078 13.9434L6.56836 8.17285L7.03711 7.70117L0.795898 1.45996C0.692244 1.35631 0.663084 1.26767 0.666992 1.16016C0.67159 1.03447 0.714362 0.926263 0.829102 0.811523C0.93326 0.707376 1.03539 0.666992 1.16992 0.666992C1.30443 0.667005 1.40659 0.707373 1.51074 0.811523L8.06934 7.37012C8.17609 7.47688 8.21383 7.57711 8.21387 7.70215Z" fill="{{ section.settings.nav_icon_color }}" stroke="{{ section.settings.nav_icon_color }}" stroke-width="1.33333"/>
+          </svg>
+        </button>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.button_text != blank %}
+      <div style="text-align: center;">
+        <a href="{{ section.settings.button_link }}" class="testimonial-more-button" style="
+          display: inline-flex;
+          align-items: center;
+          gap: {{ section.settings.button_icon_gap }}px;
+          padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+          font-size: {{ section.settings.button_font_size }}px;
+          color: {{ section.settings.button_text_color }};
+          font-weight: {{ section.settings.button_font_weight }};
+          letter-spacing: {{ section.settings.button_letter_spacing }}px;
+          background: {{ section.settings.button_bg_color }};
+          border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+          border-radius: {{ section.settings.button_border_radius }}px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        ">
+          {{ section.settings.button_text }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.button_icon_size }}" height="{{ section.settings.button_icon_size }}" viewBox="0 0 7 12" fill="none">
+            <path d="M5.99365 5.77637C5.99365 5.82421 5.98423 5.85806 5.93408 5.9082L0.990723 10.8525C0.938074 10.9052 0.905204 10.9121 0.864746 10.9121C0.82444 10.9121 0.792143 10.9048 0.739746 10.8525C0.692246 10.805 0.680176 10.7697 0.680176 10.7139C0.680232 10.6583 0.692355 10.6236 0.739746 10.5762L0.740723 10.5752L5.04443 6.24707L5.51318 5.77539L5.04248 5.30566L0.714355 0.977539C0.667329 0.930512 0.665347 0.907604 0.666504 0.875977C0.668341 0.826289 0.681722 0.784586 0.739746 0.726563C0.787236 0.679079 0.821632 0.666992 0.877441 0.666992C0.93323 0.666999 0.96765 0.679075 1.01514 0.726563L5.93408 5.64551C5.98409 5.69552 5.9936 5.72873 5.99365 5.77637Z" fill="{{ section.settings.button_icon_color }}" stroke="{{ section.settings.button_icon_color }}" stroke-width="1.33333"/>
+          </svg>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+<style>
+  .testimonial-swiper-{{ section.id }} .swiper-slide {
+    opacity: {{ section.settings.inactive_opacity }};
+    transition: opacity 0.3s ease;
+  }
+
+  .testimonial-swiper-{{ section.id }} .swiper-slide-active {
+    opacity: 1;
+  }
+
+  .swiper-button-prev-{{ section.id }}:hover,
+  .swiper-button-next-{{ section.id }}:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+
+  .swiper-button-prev-{{ section.id }}.swiper-button-disabled,
+  .swiper-button-next-{{ section.id }}.swiper-button-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .testimonial-more-button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+  }
+
+  @media screen and (max-width: 1024px) {
+    .testimonial-slider-container {
+      padding: 60px 60px !important;
+    }
+    .testimonial-swiper-testimonial-slider .swiper-slide {
+      width: 80%!important;
+    }
+    .testimonial-slider .testimonial-quote {
+      font-size: 18px !important;
+      line-height: 27px !important;
+  }
+  }
+  
+  @media (max-width: 768px) {
+    .testimonial-swiper-{{ section.id }} .swiper-slide {
+      width: {{ section.settings.slide_width_mobile }}% !important;
+    }
+    #shopify-section-{{ section.id }} .testimonial-slider-container {
+      padding-left: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-right: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-top: {{ section.settings.mobile_padding_top }}px !important;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px !important;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    h2.testimonial-heading {
+      font-size: 36px!important;
+      line-height: 42px!important;
+    }
+    .testimonial-card {
+      padding: 30px!important;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .testimonial-swiper-{{ section.id }} .swiper-slide {
+      width: {{ section.settings.slide_width_mobile }}% !important;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .testimonial-swiper-{{ section.id }} .swiper-slide {
+      width: {{ section.settings.slide_width_mobile }}% !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiper{{ section.id | replace: '-', '_' }} = new Swiper('.testimonial-swiper-{{ section.id }}', {
+      slidesPerView: 'auto',
+      centeredSlides: true,
+      spaceBetween: {{ section.settings.slide_gap }},
+      loop: {{ section.settings.enable_loop }},
+      speed: {{ section.settings.transition_speed }},
+      {% if section.settings.enable_autoplay %}
+      autoplay: {
+        delay: {{ section.settings.autoplay_delay }},
+        disableOnInteraction: false,
+      },
+      {% endif %}
+      {% if section.settings.show_navigation_arrows %}
+      navigation: {
+        nextEl: '.swiper-button-next-{{ section.id }}',
+        prevEl: '.swiper-button-prev-{{ section.id }}',
+      },
+      {% endif %}
+      breakpoints: {
+        320: {
+          slidesPerView: 1,
+        },
+        768: {
+          slidesPerView: 'auto',
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .testimonial-swiper-{{ section.id }} .swiper-slide {
+    width: {{ section.settings.slide_width }}%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonial Slider",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background",
+      "default": "linear-gradient(135deg, rgba(212, 197, 249, 1) 0%, rgba(197, 217, 249, 1) 100%)"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "default": "1.2"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing (px)",
+      "min": -3,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "Heading Margin Bottom (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Subheading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading Font Size (px)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "subheading_weight",
+      "label": "Subheading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "subheading_line_height",
+      "label": "Subheading Line Height",
+      "default": "1.5"
+    },
+    {
+      "type": "range",
+      "id": "subheading_letter_spacing",
+      "label": "Subheading Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "subheading_margin_bottom",
+      "label": "Subheading Margin Bottom (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "range",
+      "id": "slide_width",
+      "label": "Slide Width (%)",
+      "min": 40,
+      "max": 80,
+      "step": 5,
+      "default": 60,
+      "info": "Desktop only"
+    },
+    {
+      "type": "range",
+      "id": "slide_width_mobile",
+      "label": "Slide Width Mobile (%)",
+      "min": 80,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "slide_gap",
+      "label": "Gap Between Slides (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "inactive_opacity",
+      "label": "Inactive Slide Opacity",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+    },
+    {
+      "type": "range",
+      "id": "slider_margin_bottom",
+      "label": "Slider Margin Bottom (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable Loop",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "transition_speed",
+      "label": "Transition Speed (ms)",
+      "min": 200,
+      "max": 1000,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay Delay (ms)",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "default": 5000,
+      "info": "Only applies if autoplay is enabled"
+    },
+    {
+      "type": "header",
+      "content": "Card Settings"
+    },
+    {
+      "type": "color_background",
+      "id": "card_background_default",
+      "label": "Default Card Background",
+      "default": "rgba(255, 255, 255, 0.7)"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card Padding (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "card_text_alignment",
+      "label": "Card Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Star Rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stars",
+      "label": "Show Star Rating",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#FFD700"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "Star Size (px)",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "star_gap",
+      "label": "Gap Between Stars (px)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "stars_margin_bottom",
+      "label": "Stars Margin Bottom (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Quote Text"
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "label": "Quote Font Size (px)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "quote_weight",
+      "label": "Quote Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "quote_line_height",
+      "label": "Quote Line Height",
+      "default": "1.6"
+    },
+    {
+      "type": "range",
+      "id": "quote_letter_spacing",
+      "label": "Quote Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "quote_margin_bottom",
+      "label": "Quote Margin Bottom (px)",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Author Name"
+    },
+    {
+      "type": "range",
+      "id": "author_size",
+      "label": "Author Font Size (px)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "author_weight",
+      "label": "Author Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "author_letter_spacing",
+      "label": "Author Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "author_margin_bottom",
+      "label": "Author Margin Bottom (px)",
+      "min": 6,
+      "max": 30,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Author Title"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "title_weight",
+      "label": "Title Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "title_line_height",
+      "label": "Title Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing",
+      "label": "Title Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Navigation Arrows"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "nav_margin_top",
+      "label": "Navigation Margin Top (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "nav_gap",
+      "label": "Gap Between Arrows (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "nav_button_size",
+      "label": "Navigation Button Size (px)",
+      "min": 40,
+      "max": 80,
+      "step": 5,
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "nav_icon_size",
+      "label": "Navigation Icon Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "nav_bg_color",
+      "label": "Navigation Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_icon_color",
+      "label": "Navigation Icon Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "nav_border_color",
+      "label": "Navigation Border Color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "nav_border_width",
+      "label": "Navigation Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "nav_border_radius",
+      "label": "Navigation Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 50,
+      "info": "Use 50 for circular buttons"
+    },
+    {
+      "type": "header",
+      "content": "More Reviews Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Load More Reviews"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Padding Vertical (px)",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Padding Horizontal (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "label": "Button Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_icon_size",
+      "label": "Button Icon Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "button_icon_color",
+      "label": "Button Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_icon_gap",
+      "label": "Gap Between Text and Icon (px)",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Padding Horizontal (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Testimonial Content"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "I recommend Lanto Sinus to patients dealing with recurrent congestion and inflammation. It's gentle, easy to tolerate, and I've seen fewer flare-ups, better sleep quality when patients use it consistently. It's a useful, low-risk adjunct to standard sinus care."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Dr. Jonathan Reeves"
+        },
+        {
+          "type": "text",
+          "id": "author_title",
+          "label": "Author Title",
+          "default": "Otolaryngologist — Meridian ENT & Allergy Center"
+        },
+        {
+          "type": "color_background",
+          "id": "card_background",
+          "label": "Card Background",
+          "default": "rgba(255, 255, 255, 0.7)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Slider",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I recommend Lanto Sinus to patients dealing with recurrent congestion and inflammation. It's gentle, easy to tolerate, and I've seen fewer flare-ups, better sleep quality when patients use it consistently. It's a useful, low-risk adjunct to standard sinus care.",
+            "author_name": "Dr. Jonathan Reeves",
+            "author_title": "Otolaryngologist — Meridian ENT & Allergy Center"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "This product has been a game-changer for my sinus health. I noticed improvements within the first week of use.",
+            "author_name": "Sarah Mitchell",
+            "author_title": "Healthcare Professional"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally found a natural solution that actually works. My patients have reported significant improvements.",
+            "author_name": "Dr. Michael Chen",
+            "author_title": "Family Medicine Physician"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

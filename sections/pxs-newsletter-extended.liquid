@@ -1,0 +1,872 @@
+{% assign image = section.settings.image %}
+
+<section
+  class="newsletter-extended"
+  data-section-id="{{ section.id }}"
+  data-section-type="newsletter-extended"
+  style="background: {{ section.settings.section_background }};"
+>
+  <div class="newsletter-extended-container" style="
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;
+    background: {{ section.settings.container_gradient }};
+    border-radius: {{ section.settings.container_border_radius }}px;
+    position: relative;
+    overflow: hidden;
+  ">
+    
+    <div class="newsletter-extended-content" style="
+      max-width: {{ section.settings.content_max_width }}px;
+      position: relative;
+      z-index: 2;
+    ">
+      
+      {% if section.settings.heading != blank %}
+        <h2 class="newsletter-heading" style="
+          font-size: {{ section.settings.heading_size }}px;
+          color: {{ section.settings.heading_color }};
+          font-weight: {{ section.settings.heading_weight }};
+          line-height: {{ section.settings.heading_line_height }};
+          letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+          margin: {{ section.settings.heading_margin }};
+          text-align: {{ section.settings.text_alignment }};
+        ">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <div class="newsletter-text" style="
+          font-size: {{ section.settings.text_size }}px;
+          color: {{ section.settings.text_color }};
+          font-weight: {{ section.settings.text_weight }};
+          line-height: {{ section.settings.text_line_height }};
+          letter-spacing: {{ section.settings.text_letter_spacing }}px;
+          margin: {{ section.settings.text_margin }};
+          text-align: {{ section.settings.text_alignment }};
+        ">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      {% form 'customer' %}
+        {{ form.errors | default_errors }}
+
+        {% if form.posted_successfully? %}
+          <div class="newsletter-message" style="
+            font-size: {{ section.settings.text_size }}px;
+            color: {{ section.settings.text_color }};
+            text-align: {{ section.settings.text_alignment }};
+            margin-top: 20px;
+          ">
+            <p>{{ 'general.mailing_list.message' | t }}</p>
+          </div>
+        {% else %}
+          <input type="hidden" id="contact_tags" name="contact[tags]" value="newsletter">
+
+          <div class="newsletter-form-wrapper" style="
+            display: flex;
+            gap: {{ section.settings.form_gap }}px;
+            margin-top: {{ section.settings.form_margin_top }}px;
+            flex-wrap: wrap;
+            {% if section.settings.text_alignment == 'center' %}justify-content: center;{% endif %}
+            {% if section.settings.text_alignment == 'right' %}justify-content: flex-end;{% endif %}
+          ">
+            
+            <div class="newsletter-input-wrapper" style="
+              position: relative;
+              flex: 1;
+              min-width: {{ section.settings.input_min_width }}px;
+              max-width: {{ section.settings.input_max_width }}px;
+            ">
+              <div class="newsletter-icon" style="
+                position: absolute;
+                left: {{ section.settings.input_padding_horizontal }}px;
+                top: 50%;
+                transform: translateY(-50%);
+                display: flex;
+                align-items: center;
+                pointer-events: none;
+              ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="{{ section.settings.icon_size }}" height="{{ section.settings.icon_size }}" viewBox="0 0 16 13" fill="none">
+                  <path d="M0 3.68932V10.125C0 11.3676 1.00736 12.375 2.25 12.375H13.5C14.7426 12.375 15.75 11.3676 15.75 10.125V3.68932L9.05422 7.8098C8.33105 8.25483 7.41895 8.25483 6.69578 7.8098L0 3.68932Z" fill="{{ section.settings.icon_color }}"/>
+                  <path d="M15.75 2.36837V2.25C15.75 1.00736 14.7426 0 13.5 0H2.25C1.00736 0 0 1.00736 0 2.25V2.36837L7.28539 6.85169C7.64697 7.0742 8.10303 7.0742 8.46461 6.85169L15.75 2.36837Z" fill="{{ section.settings.icon_color }}"/>
+                </svg>
+              </div>
+              
+              <input
+                class="newsletter-input"
+                name="contact[email]"
+                type="email"
+                placeholder="{{ section.settings.input_placeholder }}"
+                style="
+                  width: 100%;
+                  padding: {{ section.settings.input_padding_vertical }}px {{ section.settings.input_padding_horizontal }}px {{ section.settings.input_padding_vertical }}px {{ section.settings.input_icon_offset }}px;
+                  font-size: {{ section.settings.input_font_size }}px;
+                  font-weight: {{ section.settings.input_font_weight }};
+                  color: {{ section.settings.input_text_color }};
+                  background: {{ section.settings.input_bg_color }};
+                  border: {{ section.settings.input_border_width }}px solid {{ section.settings.input_border_color }};
+                  border-radius: {{ section.settings.input_border_radius }}px;
+                  outline: none;
+                  transition: all 0.3s ease;
+                "
+              >
+            </div>
+
+            <button
+              class="newsletter-button"
+              name="subscribe"
+              type="submit"
+              style="
+                padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+                font-size: {{ section.settings.button_font_size }}px;
+                font-weight: {{ section.settings.button_font_weight }};
+                letter-spacing: {{ section.settings.button_letter_spacing }}px;
+                border-radius: {{ section.settings.button_border_radius }}px;
+                border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+                background: {{ section.settings.button_bg_color }};
+                color: {{ section.settings.button_text_color }};
+                cursor: pointer;
+                transition: all 0.3s ease;
+                white-space: nowrap;
+              "
+            >
+              {{ section.settings.button_text }}
+            </button>
+          </div>
+        {% endif %}
+      {% endform %}
+    </div>
+
+    {% if image != blank and section.settings.show_image %}
+      <div class="newsletter-image" style="
+        position: absolute;
+        {{ section.settings.image_vertical_position }}: {{ section.settings.image_offset_vertical }}px;
+        {{ section.settings.image_horizontal_position }}: {{ section.settings.image_offset_horizontal }}px;
+        max-width: {{ section.settings.image_max_width }}px;
+        z-index: 1;
+        opacity: {{ section.settings.image_opacity }};
+      ">
+        <img src="{{ image | img_url: 'master' }}" alt="{{ image.alt | escape }}" style="
+          width: 100%;
+          height: auto;
+          display: block;
+        ">
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .newsletter-input:focus {
+    border-color: {{ section.settings.input_focus_border_color }};
+  }
+
+  .newsletter-input::placeholder {
+    color: {{ section.settings.input_placeholder_color }};
+  }
+
+  .newsletter-button:hover {
+    opacity: {{ section.settings.button_hover_opacity }};
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-extended-container {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_horizontal_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px !important;
+    }
+
+    .newsletter-heading {
+      font-size: {{ section.settings.heading_size_mobile }}px !important;
+    }
+
+    .newsletter-text {
+      font-size: {{ section.settings.text_size_mobile }}px !important;
+    }
+
+    .newsletter-form-wrapper {
+      flex-direction: {{ section.settings.form_direction_mobile }};
+    }
+
+    .newsletter-input-wrapper {
+      max-width: 100% !important;
+    }
+
+    .newsletter-button {
+      width: {% if section.settings.button_full_width_mobile %}100%{% else %}auto{% endif %};
+    }
+
+    .newsletter-image {
+      max-width: {{ section.settings.image_max_width_mobile }}px !important;
+      {{ section.settings.image_vertical_position }}: {{ section.settings.image_offset_vertical_mobile }}px !important;
+      {{ section.settings.image_horizontal_position }}: {{ section.settings.image_offset_horizontal_mobile }}px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter Extended",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content Max Width (px)",
+      "min": 400,
+      "max": 1000,
+      "step": 20,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "container_border_radius",
+      "label": "Container Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section Padding Top Mobile (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section Padding Bottom Mobile (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal_mobile",
+      "label": "Section Padding Horizontal Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "section_background",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_background",
+      "id": "container_gradient",
+      "label": "Container Background",
+      "default": "linear-gradient(135deg, rgba(212, 197, 249, 1) 0%, rgba(197, 217, 249, 1) 100%)"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join our newsletter and Get 10% off at the next order"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Font Size Mobile (px)",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "default": "1.2"
+    },
+    {
+      "type": "text",
+      "id": "heading_margin",
+      "label": "Heading Margin",
+      "default": "0 0 20px 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing (px)",
+      "min": -3,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Body Text"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body Text",
+      "default": "<p>Subscribe to get special offers and updates.</p>"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Font Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text Font Size Mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "text_weight",
+      "label": "Text Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "text_line_height",
+      "label": "Text Line Height",
+      "default": "1.6"
+    },
+    {
+      "type": "text",
+      "id": "text_margin",
+      "label": "Text Margin",
+      "default": "0 0 30px 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "range",
+      "id": "text_letter_spacing",
+      "label": "Text Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Form Settings"
+    },
+    {
+      "type": "range",
+      "id": "form_margin_top",
+      "label": "Form Margin Top (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "form_gap",
+      "label": "Gap Between Input & Button (px)",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "form_direction_mobile",
+      "label": "Form Direction on Mobile",
+      "options": [
+        {
+          "value": "row",
+          "label": "Horizontal"
+        },
+        {
+          "value": "column",
+          "label": "Vertical"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "header",
+      "content": "Input Field"
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "range",
+      "id": "input_min_width",
+      "label": "Input Min Width (px)",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "input_max_width",
+      "label": "Input Max Width (px)",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "input_padding_vertical",
+      "label": "Input Padding Vertical (px)",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "input_padding_horizontal",
+      "label": "Input Padding Horizontal (px)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "input_icon_offset",
+      "label": "Input Icon Offset (px)",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "default": 50,
+      "info": "Left padding to make room for icon"
+    },
+    {
+      "type": "range",
+      "id": "input_font_size",
+      "label": "Input Font Size (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "input_font_weight",
+      "label": "Input Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "input_bg_color",
+      "label": "Input Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "input_placeholder_color",
+      "label": "Input Placeholder Color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input Border Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "input_focus_border_color",
+      "label": "Input Focus Border Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "range",
+      "id": "input_border_width",
+      "label": "Input Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "label": "Input Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Mail Icon"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#484848"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Padding Vertical (px)",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Padding Horizontal (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#7eb9e8"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button Border Width (px)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "label": "Button Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_hover_opacity",
+      "label": "Button Hover Opacity",
+      "min": 0.5,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.8
+    },
+    {
+      "type": "checkbox",
+      "id": "button_full_width_mobile",
+      "label": "Full Width Button on Mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show Image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "label": "Image Max Width (px)",
+      "min": 200,
+      "max": 800,
+      "step": 20,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "image_max_width_mobile",
+      "label": "Image Max Width Mobile (px)",
+      "min": 100,
+      "max": 400,
+      "step": 20,
+      "default": 240
+    },
+    {
+      "type": "select",
+      "id": "image_vertical_position",
+      "label": "Image Vertical Position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "image_horizontal_position",
+      "label": "Image Horizontal Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "image_offset_vertical",
+      "label": "Image Offset Vertical (px)",
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_offset_horizontal",
+      "label": "Image Offset Horizontal (px)",
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_offset_vertical_mobile",
+      "label": "Image Offset Vertical Mobile (px)",
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_offset_horizontal_mobile",
+      "label": "Image Offset Horizontal Mobile (px)",
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "label": "Image Opacity",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Extended",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+

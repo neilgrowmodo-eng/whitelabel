@@ -1,0 +1,604 @@
+<section
+  class="text-image"
+  data-section-id="{{ section.id }}"
+  data-section-type="text-image"
+  style="background: {{ section.settings.background_color }};"
+>
+  <div class="text-image-container" style="max-width: {{ section.settings.container_width }}px; margin: 0 auto; padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;">
+    
+    {% if section.settings.overline != blank %}
+      <div class="text-image-overline" style="
+        font-size: {{ section.settings.overline_size }}px;
+        color: {{ section.settings.overline_color }};
+        font-weight: {{ section.settings.overline_weight }};
+        line-height: {{ section.settings.overline_line_height }};
+        letter-spacing: {{ section.settings.overline_letter_spacing }}px;
+        text-align: {{ section.settings.text_alignment }};
+        margin: {{ section.settings.overline_margin }};
+      ">
+        {{ section.settings.overline }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="text-image-heading" style="
+        font-size: {{ section.settings.heading_size }}px;
+        color: {{ section.settings.heading_color }};
+        font-weight: {{ section.settings.heading_weight }};
+        line-height: {{ section.settings.heading_line_height }};
+        letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+        text-align: {{ section.settings.text_alignment }};
+        margin: {{ section.settings.heading_margin }};
+      ">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <div class="text-image-subheading" style="
+        font-size: {{ section.settings.subheading_size }}px;
+        color: {{ section.settings.subheading_color }};
+        font-weight: {{ section.settings.subheading_weight }};
+        line-height: {{ section.settings.subheading_line_height }};
+        letter-spacing: {{ section.settings.subheading_letter_spacing }}px;
+        text-align: {{ section.settings.text_alignment }};
+        margin: {{ section.settings.subheading_margin }};
+      ">
+        {{ section.settings.subheading }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.body_text != blank %}
+      <div class="text-image-body" style="
+        font-size: {{ section.settings.body_size }}px;
+        color: {{ section.settings.body_color }};
+        font-weight: {{ section.settings.body_weight }};
+        line-height: {{ section.settings.body_line_height }};
+        letter-spacing: {{ section.settings.body_letter_spacing }}px;
+        text-align: {{ section.settings.text_alignment }};
+        margin: {{ section.settings.body_margin }};
+      ">
+        {{ section.settings.body_text }}
+      </div>
+    {% endif %}
+
+    <div class="text-image-image-wrapper" style="
+      margin-top: {{ section.settings.image_margin_top }}px;
+      text-align: {{ section.settings.text_alignment }};
+    ">
+      {% if section.settings.image != blank %}
+        {% assign image_width_2x = section.settings.image_width | times: 2 %}
+        <img 
+          src="{{ section.settings.image | image_url: width: image_width_2x }}" 
+          srcset="{{ section.settings.image | image_url: width: section.settings.image_width }} 1x, {{ section.settings.image | image_url: width: image_width_2x }} 2x"
+          alt="{{ section.settings.image_alt | default: section.settings.heading | escape }}"
+          loading="{{ section.settings.image_loading }}"
+          width="{{ section.settings.image_width }}"
+          height="auto"
+          style="
+            max-width: {{ section.settings.image_width }}px;
+            width: {{ section.settings.image_width_type }};
+            height: auto;
+            border-radius: {{ section.settings.image_border_radius }}px;
+            box-shadow: {{ section.settings.image_shadow }};
+          "
+        >
+      {% else %}
+        <div style="
+          max-width: {{ section.settings.image_width }}px;
+          width: {{ section.settings.image_width_type }};
+          height: {{ section.settings.image_height }}px;
+          background: {{ section.settings.placeholder_bg_color }};
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: {{ section.settings.placeholder_text_color }};
+          border-radius: {{ section.settings.image_border_radius }}px;
+          margin: 0 {% if section.settings.text_alignment == 'center' %}auto{% elsif section.settings.text_alignment == 'right' %}0 0 0 auto{% else %}0{% endif %};
+        ">
+          <span style="font-size: 16px;">Add Image</span>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .text-image-body a {
+    color: {{ section.settings.body_color }};
+    text-decoration: underline;
+  }
+  
+  .text-image-body a:hover {
+    opacity: 0.8;
+  }
+  
+  @media (max-width: 768px) {
+    .text-image-heading {
+      font-size: {{ section.settings.heading_size_mobile }}px !important;
+    }
+    
+    .text-image-subheading {
+      font-size: {{ section.settings.subheading_size_mobile }}px !important;
+    }
+    
+    .text-image-body {
+      font-size: {{ section.settings.body_size_mobile }}px !important;
+    }
+    
+    .text-image-image-wrapper img,
+    .text-image-image-wrapper > div {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+  
+  .text-image-image-wrapper img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  {% if section.settings.image_hover_effect %}
+  .text-image-image-wrapper img:hover {
+    transform: scale(1.02);
+    box-shadow: {{ section.settings.image_hover_shadow }};
+  }
+  {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Text + Image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 600,
+      "max": 1600,
+      "step": 20,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Overline"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline Text"
+    },
+    {
+      "type": "range",
+      "id": "overline_size",
+      "label": "Overline Font Size (px)",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "overline_color",
+      "label": "Overline Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "overline_weight",
+      "label": "Overline Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "overline_line_height",
+      "label": "Overline Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "overline_letter_spacing",
+      "label": "Overline Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "overline_margin",
+      "label": "Overline Margin",
+      "default": "0 0 10px 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Support Your Sinuses Naturally And Effectively."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Font Size Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "default": "1.2"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing (px)",
+      "min": -3,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "heading_margin",
+      "label": "Heading Margin",
+      "default": "0 0 20px 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "header",
+      "content": "Subheading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading Font Size (px)",
+      "min": 14,
+      "max": 48,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "label": "Subheading Font Size Mobile (px)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "subheading_weight",
+      "label": "Subheading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "subheading_line_height",
+      "label": "Subheading Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "subheading_letter_spacing",
+      "label": "Subheading Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "subheading_margin",
+      "label": "Subheading Margin",
+      "default": "0 0 15px 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "header",
+      "content": "Body Text"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body Text"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body Font Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Body Font Size Mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "body_weight",
+      "label": "Body Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "body_line_height",
+      "label": "Body Line Height",
+      "default": "1.6"
+    },
+    {
+      "type": "range",
+      "id": "body_letter_spacing",
+      "label": "Body Letter Spacing (px)",
+      "min": -2,
+      "max": 3,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "body_margin",
+      "label": "Body Margin",
+      "default": "0 0 0 0",
+      "info": "Format: top right bottom left"
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "info": "Leave blank to use heading as alt text"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Max Width (px)",
+      "min": 200,
+      "max": 1600,
+      "step": 20,
+      "default": 800
+    },
+    {
+      "type": "select",
+      "id": "image_width_type",
+      "label": "Image Width Type",
+      "options": [
+        {
+          "value": "100%",
+          "label": "Full Width"
+        },
+        {
+          "value": "auto",
+          "label": "Auto (constrained by max-width)"
+        }
+      ],
+      "default": "100%"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image Height (px)",
+      "min": 200,
+      "max": 1200,
+      "step": 20,
+      "default": 600,
+      "info": "Used for placeholder and as parameter for image optimization"
+    },
+    {
+      "type": "range",
+      "id": "image_margin_top",
+      "label": "Image Margin Top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "image_shadow",
+      "label": "Image Box Shadow",
+      "default": "0 4px 12px rgba(0,0,0,0.1)",
+      "info": "CSS box-shadow value"
+    },
+    {
+      "type": "select",
+      "id": "image_loading",
+      "label": "Image Loading",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "Lazy (recommended)"
+        },
+        {
+          "value": "eager",
+          "label": "Eager"
+        }
+      ],
+      "default": "lazy"
+    },
+    {
+      "type": "header",
+      "content": "Image Hover Effect"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_hover_effect",
+      "label": "Enable Hover Effect",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "image_hover_shadow",
+      "label": "Image Hover Shadow",
+      "default": "0 8px 24px rgba(0,0,0,0.15)",
+      "info": "CSS box-shadow value on hover"
+    },
+    {
+      "type": "header",
+      "content": "Placeholder"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_bg_color",
+      "label": "Placeholder Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_text_color",
+      "label": "Placeholder Text Color",
+      "default": "#999999"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text + Image",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+

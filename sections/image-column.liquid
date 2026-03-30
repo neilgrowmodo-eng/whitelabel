@@ -1,0 +1,499 @@
+<section
+  class="image-column"
+  data-section-id="{{ section.id }}"
+  data-section-type="image-column"
+  style="background: {{ section.settings.background_color }};"
+>
+  <div class="image-column-container" style="max-width: {{ section.settings.container_width }}px; margin: 0 auto; padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_horizontal }}px {{ section.settings.section_padding_bottom }}px;">
+    
+    {% if section.settings.overline != blank %}
+      <div class="image-column-overline" style="
+        font-size: {{ section.settings.overline_size }}px;
+        color: {{ section.settings.overline_color }};
+        font-weight: {{ section.settings.overline_weight }};
+        line-height: {{ section.settings.overline_line_height }};
+        letter-spacing: {{ section.settings.overline_letter_spacing }}px;
+        text-align: {{ section.settings.heading_alignment }};
+        margin: {{ section.settings.overline_margin }};
+      ">
+        {{ section.settings.overline }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="image-column-heading" style="
+        font-size: {{ section.settings.heading_size }}px;
+        color: {{ section.settings.heading_color }};
+        font-weight: {{ section.settings.heading_weight }};
+        line-height: {{ section.settings.heading_line_height }};
+        letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+        text-align: {{ section.settings.heading_alignment }};
+        margin: {{ section.settings.heading_margin }};
+      ">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    <div class="image-column-grid" style="
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: {{ section.settings.column_gap }}px;
+      margin-top: {{ section.settings.images_margin_top }}px;
+    ">
+      {% for block in section.blocks %}
+        <div class="image-column-item" {{ block.shopify_attributes }} style="text-align: center;">
+          <div class="image-wrapper" style="
+            width: {{ section.settings.image_size }}px;
+            height: {{ section.settings.image_size }}px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto {{ section.settings.image_margin_bottom }}px;
+          ">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | img_url: '400x400' }}" alt="{{ block.settings.text | escape }}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+              <div style="width: 100%; height: 100%; background: {{ section.settings.placeholder_bg_color }}; display: flex; align-items: center; justify-content: center; color: {{ section.settings.placeholder_text_color }};">
+                <span style="font-size: 14px;">{{ block.settings.text | default: 'Add Image' }}</span>
+              </div>
+            {% endif %}
+          </div>
+          
+          {% if block.settings.text != blank %}
+            <div class="image-text" style="
+              font-size: {{ section.settings.text_size }}px;
+              color: {{ section.settings.text_color }};
+              font-weight: {{ section.settings.text_weight }};
+              line-height: {{ section.settings.text_line_height }};
+              letter-spacing: {{ section.settings.text_letter_spacing }}px;
+            ">
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .image-column-grid {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr) !important;
+    }
+    #shopify-section-{{ section.id }} .image-column-container {
+      padding-left: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-right: {{ section.settings.mobile_padding_horizontal }}px !important;
+      padding-top: {{ section.settings.mobile_padding_top }}px !important;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px !important;
+    }
+  }
+  
+  .image-column-item {
+    transition: transform 0.3s ease;
+  }
+  
+  .image-column-item:hover {
+    transform: translateY(-5px);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image Column",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_horizontal",
+      "label": "Section Padding Horizontal (px)",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap Between Columns (px)",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f3f8"
+    },
+    {
+      "type": "header",
+      "content": "Overline"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline Text",
+      "default": "Better breathing is just the beginning."
+    },
+    {
+      "type": "range",
+      "id": "overline_size",
+      "label": "Overline Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "overline_color",
+      "label": "Overline Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "overline_weight",
+      "label": "Overline Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "overline_line_height",
+      "label": "Overline Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "text",
+      "id": "overline_margin",
+      "label": "Overline Margin",
+      "default": "0 0 10px 0",
+      "info": "Format: top right bottom left (e.g., 0 0 10px 0)"
+    },
+    {
+      "type": "range",
+      "id": "overline_letter_spacing",
+      "label": "Overline Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "When Your Sinuses Are In Balance, Your Whole Body Benefits."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "default": "1.2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "heading_margin",
+      "label": "Heading Margin",
+      "default": "0 0 40px 0",
+      "info": "Format: top right bottom left (e.g., 0 0 40px 0)"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing (px)",
+      "min": -3,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Circle Size (px)",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "image_margin_bottom",
+      "label": "Image Margin Bottom (px)",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "images_margin_top",
+      "label": "Images Section Margin Top (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "placeholder_bg_color",
+      "label": "Placeholder Background Color",
+      "default": "#e8e4ed"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_text_color",
+      "label": "Placeholder Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Text Settings"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Font Size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "text_weight",
+      "label": "Text Font Weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "text",
+      "id": "text_line_height",
+      "label": "Text Line Height",
+      "default": "1.4"
+    },
+    {
+      "type": "range",
+      "id": "text_letter_spacing",
+      "label": "Text Letter Spacing (px)",
+      "min": -2,
+      "max": 5,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Padding Horizontal (px)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_item",
+      "name": "Image Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Feature Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Column",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Breathing"
+          }
+        },
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Better Sleep"
+          }
+        },
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Immunity"
+          }
+        },
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Daily Comfort"
+          }
+        },
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Illness Recovery"
+          }
+        },
+        {
+          "type": "image_item",
+          "settings": {
+            "text": "Prevention"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
