@@ -64,7 +64,7 @@
     {% else %}
       --font-weight: {{ settings.font | replace: 'family', 'weight' }};
     {%- endif -%}
-    --font-family: {{ settings.font }};
+    --font-family:  'SofiaPro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     --text-transform: {{ settings.case }};
     --text-wrap: {{ settings.wrap | default: 'pretty' }};
     {% if settings.type_preset == 'custom' and settings.font_size == blank %}

@@ -1,0 +1,113 @@
+/* SofiaPro Font Family */
+@font-face {
+  font-family: 'SofiaPro';
+  src: url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Light.woff2?v=1768997919') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Light.woff?v=1768997919') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SofiaPro';
+  src: url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro.woff2?v=1768997919') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro.woff?v=1768997919') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SofiaPro';
+  src: url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Medium.woff2?v=1768997919') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Medium.woff?v=1768997919') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SofiaPro';
+  src: url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Bold.woff2?v=1768997919') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/2039/4771/files/SofiaPro-Bold.woff?v=1768997919') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Apply SofiaPro to all headings, paragraphs, and buttons */
+h1, h2, h3, h4, h5, h6,
+p,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn,
+.button {
+  font-family: 'SofiaPro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.info-column-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.info-column-image img {
+  transition: ease-in-out 0.3s;
+  will-change: transform, opacity;
+}
+
+.info-column-image img:hover {
+  transform: scale(1.06);
+}
+
+@media screen and (max-width: 768px) and (min-width: 426px) {
+  section#shopify-section-info-column__id .info-column-grid,
+  section#shopify-section-how-to-use .info-column-grid,
+  section#shopify-section-medical__id .info-column-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .icon-column-container .icon-column-grid,
+  .image-column .image-column-grid,
+  .info-columns-wrapper .info-columns-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .info-columns-wrapper .info-columns-grid {
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .image-text-extended-container .image-text-extended-image {
+    max-width: 400px !important;
+  }
+
+  section#shopify-section-blogs__id .info-column-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media screen and (max-width: 425px) {
+  section#shopify-section-info-column__id .info-column-title,
+  section#shopify-section-info-column__id .info-column-description {
+    margin: 0 !important;
+    font-size: 18px !important;
+  }
+
+  section#shopify-section-info-column__id .info-column-image {
+    margin: auto;
+    width: 80% !important;
+  }
+
+  section#shopify-section-info-column__id .info-column-button {
+    margin: auto;
+    width: 80% !important;
+    padding: 12px 0 !important;
+  }
+
+  section#shopify-section-info-column__id .info-column-item {
+    text-align: center !important;
+  }
+}

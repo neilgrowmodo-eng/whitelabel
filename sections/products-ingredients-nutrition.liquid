@@ -1,0 +1,2253 @@
+<section
+  class="product-ingredients-nutrition"
+  data-section-id="{{ section.id }}"
+  data-section-type="product-ingredients-nutrition"
+  style="
+    background: linear-gradient(180deg, {{ section.settings.bg_color_start }} 0%, {{ section.settings.bg_color_end }} 100%);
+  "
+>
+  <div class="product-ingredients-nutrition__container">
+    {% comment %} Video Section {% endcomment %}
+    <div class="product-ingredients-nutrition__video-wrapper">
+      {% if section.settings.video_file != blank %}
+        {% assign shopify_video = section.settings.video_file %}
+        <div class="product-ingredients-nutrition__video product-ingredients-nutrition__video--desktop">
+          {% if section.settings.video_thumbnail != blank %}
+            <div class="product-ingredients-nutrition__video-thumbnail">
+              {%
+                include 'rimg',
+                img: section.settings.video_thumbnail,
+                size: '1200x675',
+                class: 'product-ingredients-nutrition__thumbnail-img',
+                lazy: true
+              %}
+              <div class="product-ingredients-nutrition__play-button">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="40" fill="rgba(255, 255, 255, 0.9)"/>
+                  <path d="M32 24L32 56L56 40L32 24Z" fill="#121212"/>
+                </svg>
+              </div>
+            </div>
+          {% endif %}
+          <video 
+            class="product-ingredients-nutrition__video-element"
+            controls
+            playsinline
+            {% if section.settings.video_autoplay %}autoplay{% endif %}
+            {% if section.settings.video_loop %}loop{% endif %}
+            {% if section.settings.video_muted %}muted{% endif %}
+          >
+            {% for source in shopify_video.sources %}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {% endfor %}
+          </video>
+        </div>
+      {% elsif section.settings.video_thumbnail != blank %}
+        <div class="product-ingredients-nutrition__video-placeholder">
+          {%
+            include 'rimg',
+            img: section.settings.video_thumbnail,
+            size: '1200x675',
+            class: 'product-ingredients-nutrition__thumbnail-img',
+            lazy: true
+          %}
+        </div>
+      {% endif %}
+
+      {% comment %} Mobile Video {% endcomment %}
+      {% if section.settings.mobile_video_file != blank %}
+        {% assign mobile_shopify_video = section.settings.mobile_video_file %}
+        <div class="product-ingredients-nutrition__video product-ingredients-nutrition__video--mobile">
+          {% if section.settings.mobile_video_thumbnail != blank %}
+            <div class="product-ingredients-nutrition__video-thumbnail">
+              {%
+                include 'rimg',
+                img: section.settings.mobile_video_thumbnail,
+                size: '800x450',
+                class: 'product-ingredients-nutrition__thumbnail-img',
+                lazy: true
+              %}
+              <div class="product-ingredients-nutrition__play-button">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="40" fill="rgba(255, 255, 255, 0.9)"/>
+                  <path d="M32 24L32 56L56 40L32 24Z" fill="#121212"/>
+                </svg>
+              </div>
+            </div>
+          {% endif %}
+          <video 
+            class="product-ingredients-nutrition__video-element"
+            controls
+            playsinline
+            {% if section.settings.mobile_video_autoplay %}autoplay{% endif %}
+            {% if section.settings.mobile_video_loop %}loop{% endif %}
+            {% if section.settings.mobile_video_muted %}muted{% endif %}
+          >
+            {% for source in mobile_shopify_video.sources %}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {% endfor %}
+          </video>
+        </div>
+      {% elsif section.settings.mobile_video_thumbnail != blank %}
+        <div class="product-ingredients-nutrition__video-placeholder product-ingredients-nutrition__video-placeholder--mobile">
+          {%
+            include 'rimg',
+            img: section.settings.mobile_video_thumbnail,
+            size: '800x450',
+            class: 'product-ingredients-nutrition__thumbnail-img',
+            lazy: true
+          %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} Content Section - Two Columns {% endcomment %}
+    <div class="product-ingredients-nutrition__content" id="product-ingredients-nutrition__content">
+      {% comment %} Left Column {% endcomment %}
+      <div class="product-ingredients-nutrition__column product-ingredients-nutrition__column--left">
+        {% for block in section.blocks %}
+          {% if block.settings.column_position == 'left' %}
+            {% if block.type == 'content' %}
+              {% if block.settings.title != blank %}
+                <h2 
+                  class="product-ingredients-nutrition__title"
+                  {{ block.shopify_attributes }}
+                  style="
+                    color: {{ block.settings.title_color }};
+                    font-size: {{ block.settings.title_font_size }}px;
+                    font-weight: {{ block.settings.title_font_weight }};
+                    line-height: {{ block.settings.title_line_height }};
+                    letter-spacing: {{ block.settings.title_letter_spacing }}px;
+                    margin-top: {{ block.settings.title_margin_top }}px;
+                    margin-bottom: {{ block.settings.title_margin_bottom }}px;
+                    --title-font-size-mobile: {{ block.settings.title_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.title | escape }}
+                </h2>
+              {% endif %}
+
+              {% if block.settings.subheading != blank %}
+                <div 
+                  class="product-ingredients-nutrition__subheading rte"
+                  style="
+                    color: {{ block.settings.subheading_color }};
+                    font-size: {{ block.settings.subheading_font_size }}px;
+                    font-weight: {{ block.settings.subheading_font_weight }};
+                    line-height: {{ block.settings.subheading_line_height }};
+                    letter-spacing: {{ block.settings.subheading_letter_spacing }}px;
+                    margin-top: {{ block.settings.subheading_margin_top }}px;
+                    margin-bottom: {{ block.settings.subheading_margin_bottom }}px;
+                    --subheading-font-size-mobile: {{ block.settings.subheading_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.subheading }}
+                </div>
+              {% endif %}
+            {% elsif block.type == 'metafield' %}
+              {% assign metafield_data = product.metafields.custom.ingredients_and_nutrition %}
+              {% if metafield_data != blank %}
+                {% assign metafield_value = metafield_data.value | default: metafield_data %}
+                <div 
+                  class="product-ingredients-nutrition__metafield rte"
+                  {{ block.shopify_attributes }}
+                  data-metafield-json="{{ metafield_value | escape }}"
+                  style="
+                    color: {{ block.settings.text_color }};
+                    font-size: {{ block.settings.font_size }}px;
+                    font-weight: {{ block.settings.font_weight }};
+                    line-height: {{ block.settings.line_height }};
+                    letter-spacing: {{ block.settings.letter_spacing }}px;
+                    margin-top: {{ block.settings.margin_top }}px;
+                    margin-bottom: {{ block.settings.margin_bottom }}px;
+                    --metafield-font-size-mobile: {{ block.settings.font_size_mobile }}px;
+                  "
+                >
+                  <div class="product-ingredients-nutrition__metafield-content"></div>
+                </div>
+              {% endif %}
+            {% elsif block.type == 'ingredients' %}
+              {% assign ingredients_list = product.metafields.custom.ingredients.value %}
+              {% if ingredients_list != blank and ingredients_list.size > 0 %}
+                <div 
+                  class="product-ingredients-nutrition__ingredients"
+                  {{ block.shopify_attributes }}
+                  style="
+                    margin-top: {{ block.settings.spacing_top }}px;
+                    margin-bottom: {{ block.settings.spacing_bottom }}px;
+                    --columns-desktop: {{ block.settings.columns_desktop }};
+                    --columns-mobile: {{ block.settings.columns_mobile }};
+                    --gap: {{ block.settings.gap }}px;
+                  "
+                >
+                  <div class="product-ingredients-nutrition__ingredients-grid">
+                    {% for ingredient in ingredients_list %}
+                      {% assign ingredient_image = ingredient.ingredients_image %}
+                      {% assign ingredient_title = ingredient.ingredients_title %}
+                      {% if ingredient_image != blank or ingredient_title != blank %}
+                        <div class="product-ingredients-nutrition__ingredient-item">
+                          {% if ingredient_image != blank %}
+                            <div 
+                              class="product-ingredients-nutrition__ingredient-icon"
+                              style="
+                                width: {{ block.settings.image_size }}px;
+                                height: {{ block.settings.image_size }}px;
+                              "
+                            >
+                              <img 
+                                src="{{ ingredient_image | image_url: width: 400 }}"
+                                alt="{{ ingredient_title | escape }}"
+                                class="product-ingredients-nutrition__ingredient-img"
+                                loading="lazy"
+                                style="max-width: {{ block.settings.image_size }}px; height: auto;"
+                              />
+                            </div>
+                          {% endif %}
+                          {% if ingredient_title != blank %}
+                            <p 
+                              class="product-ingredients-nutrition__ingredient-title"
+                              style="
+                                color: {{ block.settings.text_color }};
+                                font-size: {{ block.settings.text_font_size }}px;
+                                font-weight: {{ block.settings.text_font_weight }};
+                                line-height: {{ block.settings.text_line_height }};
+                                letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                                margin-top: {{ block.settings.text_margin_top }}px;
+                                margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                                --ingredient-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                              "
+                            >
+                              {{ ingredient_title | escape }}
+                            </p>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+            {% elsif block.type == 'text' %}
+              {% if block.settings.text != blank %}
+                <div 
+                  class="product-ingredients-nutrition__text rte"
+                  {{ block.shopify_attributes }}
+                  style="
+                    color: {{ block.settings.text_color }};
+                    font-size: {{ block.settings.text_font_size }}px;
+                    font-weight: {{ block.settings.text_font_weight }};
+                    line-height: {{ block.settings.text_line_height }};
+                    letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                    margin-top: {{ block.settings.text_margin_top }}px;
+                    margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                    --text-font-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.text }}
+                </div>
+              {% endif %}
+            {% elsif block.type == 'supplement_facts' %}
+              <div 
+                class="product-ingredients-nutrition__supplement-facts"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.heading != blank %}
+                  <h3 
+                    class="product-ingredients-nutrition__supplement-facts-heading"
+                    style="
+                      color: {{ block.settings.heading_color }};
+                      font-size: {{ block.settings.heading_font_size }}px;
+                      font-weight: {{ block.settings.heading_font_weight }};
+                      line-height: {{ block.settings.heading_line_height }};
+                      letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+                      margin-top: {{ block.settings.heading_margin_top }}px;
+                      margin-bottom: {{ block.settings.heading_margin_bottom }}px;
+                      --supplement-heading-size-mobile: {{ block.settings.heading_font_size_mobile }}px;
+                    "
+                  >
+                    {{ block.settings.heading | escape }}
+                  </h3>
+                {% endif %}
+
+                <div class="product-ingredients-nutrition__supplement-facts-content">
+                  {% if product.metafields.custom.serving_size_text != blank %}
+                    <p 
+                      class="product-ingredients-nutrition__supplement-text"
+                      style="
+                        color: {{ block.settings.text_color }};
+                        font-size: {{ block.settings.text_font_size }}px;
+                        font-weight: {{ block.settings.text_font_weight }};
+                        line-height: {{ block.settings.text_line_height }};
+                        letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                        margin-top: {{ block.settings.text_margin_top }}px;
+                        margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                        --supplement-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                      "
+                    >
+                      {{ product.metafields.custom.serving_size_text | escape }}
+                    </p>
+                  {% endif %}
+
+                  {% if product.metafields.custom.serving_per_container != blank %}
+                    <p 
+                      class="product-ingredients-nutrition__supplement-text"
+                      style="
+                        color: {{ block.settings.text_color }};
+                        font-size: {{ block.settings.text_font_size }}px;
+                        font-weight: {{ block.settings.text_font_weight }};
+                        line-height: {{ block.settings.text_line_height }};
+                        letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                        margin-top: {{ block.settings.text_margin_top }}px;
+                        margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                        --supplement-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                      "
+                    >
+                      {{ product.metafields.custom.serving_per_container | escape }}
+                    </p>
+                  {% endif %}
+                </div>
+              </div>
+            {% elsif block.type == 'label' %}
+              <div 
+                class="product-ingredients-nutrition__label-block"
+                {{ block.shopify_attributes }}
+                style="
+                  margin-top: {{ block.settings.block_margin_top }}px;
+                  margin-bottom: {{ block.settings.block_margin_bottom }}px;
+                  --label-gap: {{ block.settings.label_gap }}px;
+                  --label-border-color: {{ block.settings.border_color }};
+                "
+              >
+                {% comment %} Top Text (0% DV) {% endcomment %}
+                {% if product.metafields.custom.supplementary_top_text != blank %}
+                  <div 
+                    class="product-ingredients-nutrition__label-top-text"
+                    style="
+                      color: {{ block.settings.top_text_color }};
+                      font-size: {{ block.settings.top_text_font_size }}px;
+                      font-weight: {{ block.settings.top_text_font_weight }};
+                      line-height: {{ block.settings.top_text_line_height }};
+                      letter-spacing: {{ block.settings.top_text_letter_spacing }}px;
+                      --label-top-text-size-mobile: {{ block.settings.top_text_font_size_mobile }}px;
+                    "
+                  >
+                    {{ product.metafields.custom.supplementary_top_text | escape }}
+                  </div>
+                {% endif %}
+
+                {% comment %} Label Rows {% endcomment %}
+                {% assign label_entries = product.metafields.custom.supplementary_facts_label.value %}
+                {% if label_entries != blank and label_entries.size > 0 %}
+                  <div class="product-ingredients-nutrition__label-rows">
+                    {% for entry in label_entries %}
+                      <div 
+                        class="product-ingredients-nutrition__label-row"
+                        style="
+                          color: {{ block.settings.text_color }};
+                          font-size: {{ block.settings.text_font_size }}px;
+                          font-weight: {{ block.settings.text_font_weight }};
+                          line-height: {{ block.settings.text_line_height }};
+                          letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                          --label-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                        "
+                      >
+                        <span class="product-ingredients-nutrition__label-title">{{ entry.title | escape }}</span>
+                        <span class="product-ingredients-nutrition__label-size">{{ entry.size | escape }}</span>
+                        <span class="product-ingredients-nutrition__label-percentage">{{ entry.percentage | escape }}</span>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% comment %} Right Column {% endcomment %}
+      <div class="product-ingredients-nutrition__column product-ingredients-nutrition__column--right">
+        {% for block in section.blocks %}
+          {% if block.settings.column_position == 'right' %}
+            {% if block.type == 'content' %}
+              {% if block.settings.title != blank %}
+                <h2 
+                  class="product-ingredients-nutrition__title"
+                  {{ block.shopify_attributes }}
+                  style="
+                    color: {{ block.settings.title_color }};
+                    font-size: {{ block.settings.title_font_size }}px;
+                    font-weight: {{ block.settings.title_font_weight }};
+                    line-height: {{ block.settings.title_line_height }};
+                    letter-spacing: {{ block.settings.title_letter_spacing }}px;
+                    margin-top: {{ block.settings.title_margin_top }}px;
+                    margin-bottom: {{ block.settings.title_margin_bottom }}px;
+                    --title-font-size-mobile: {{ block.settings.title_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.title | escape }}
+                </h2>
+              {% endif %}
+
+              {% if block.settings.subheading != blank %}
+                <div 
+                  class="product-ingredients-nutrition__subheading rte"
+                  style="
+                    color: {{ block.settings.subheading_color }};
+                    font-size: {{ block.settings.subheading_font_size }}px;
+                    font-weight: {{ block.settings.subheading_font_weight }};
+                    line-height: {{ block.settings.subheading_line_height }};
+                    letter-spacing: {{ block.settings.subheading_letter_spacing }}px;
+                    margin-top: {{ block.settings.subheading_margin_top }}px;
+                    margin-bottom: {{ block.settings.subheading_margin_bottom }}px;
+                    --subheading-font-size-mobile: {{ block.settings.subheading_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.subheading }}
+                </div>
+              {% endif %}
+            {% elsif block.type == 'metafield' %}
+              {% assign metafield_data = product.metafields.custom.ingredients_and_nutrition %}
+              {% if metafield_data != blank %}
+                {% assign metafield_value = metafield_data.value | default: metafield_data %}
+                <div 
+                  class="product-ingredients-nutrition__metafield rte"
+                  {{ block.shopify_attributes }}
+                  data-metafield-json="{{ metafield_value | escape }}"
+                  style="
+                    color: {{ block.settings.text_color }};
+                    font-size: {{ block.settings.font_size }}px;
+                    font-weight: {{ block.settings.font_weight }};
+                    line-height: {{ block.settings.line_height }};
+                    letter-spacing: {{ block.settings.letter_spacing }}px;
+                    margin-top: {{ block.settings.margin_top }}px;
+                    margin-bottom: {{ block.settings.margin_bottom }}px;
+                    --metafield-font-size-mobile: {{ block.settings.font_size_mobile }}px;
+                  "
+                >
+                  <div class="product-ingredients-nutrition__metafield-content"></div>
+                </div>
+              {% endif %}
+            {% elsif block.type == 'ingredients' %}
+              {% assign ingredients_list = product.metafields.custom.ingredients.value %}
+              {% if ingredients_list != blank and ingredients_list.size > 0 %}
+                <div 
+                  class="product-ingredients-nutrition__ingredients"
+                  {{ block.shopify_attributes }}
+                  style="
+                    margin-top: {{ block.settings.spacing_top }}px;
+                    margin-bottom: {{ block.settings.spacing_bottom }}px;
+                    --columns-desktop: {{ block.settings.columns_desktop }};
+                    --columns-mobile: {{ block.settings.columns_mobile }};
+                    --gap: {{ block.settings.gap }}px;
+                  "
+                >
+                  <div class="product-ingredients-nutrition__ingredients-grid">
+                    {% for ingredient in ingredients_list %}
+                      {% assign ingredient_image = ingredient.ingredients_image %}
+                      {% assign ingredient_title = ingredient.ingredients_title %}
+                      {% if ingredient_image != blank or ingredient_title != blank %}
+                        <div class="product-ingredients-nutrition__ingredient-item">
+                          {% if ingredient_image != blank %}
+                            <div 
+                              class="product-ingredients-nutrition__ingredient-icon"
+                              style="
+                                width: {{ block.settings.image_size }}px;
+                                height: {{ block.settings.image_size }}px;
+                              "
+                            >
+                              <img 
+                                src="{{ ingredient_image | image_url: width: 400 }}"
+                                alt="{{ ingredient_title | escape }}"
+                                class="product-ingredients-nutrition__ingredient-img"
+                                loading="lazy"
+                                style="max-width: {{ block.settings.image_size }}px; height: auto;"
+                              />
+                            </div>
+                          {% endif %}
+                          {% if ingredient_title != blank %}
+                            <p 
+                              class="product-ingredients-nutrition__ingredient-title"
+                              style="
+                                color: {{ block.settings.text_color }};
+                                font-size: {{ block.settings.text_font_size }}px;
+                                font-weight: {{ block.settings.text_font_weight }};
+                                line-height: {{ block.settings.text_line_height }};
+                                letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                                margin-top: {{ block.settings.text_margin_top }}px;
+                                margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                                --ingredient-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                              "
+                            >
+                              {{ ingredient_title | escape }}
+                            </p>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+            {% elsif block.type == 'text' %}
+              {% if block.settings.text != blank %}
+                <div 
+                  class="product-ingredients-nutrition__text rte"
+                  {{ block.shopify_attributes }}
+                  style="
+                    color: {{ block.settings.text_color }};
+                    font-size: {{ block.settings.text_font_size }}px;
+                    font-weight: {{ block.settings.text_font_weight }};
+                    line-height: {{ block.settings.text_line_height }};
+                    letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                    margin-top: {{ block.settings.text_margin_top }}px;
+                    margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                    --text-font-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                  "
+                >
+                  {{ block.settings.text }}
+                </div>
+              {% endif %}
+            {% elsif block.type == 'supplement_facts' %}
+              <div 
+                class="product-ingredients-nutrition__supplement-facts"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.heading != blank %}
+                  <h3 
+                    class="product-ingredients-nutrition__supplement-facts-heading"
+                    style="
+                      color: {{ block.settings.heading_color }};
+                      font-size: {{ block.settings.heading_font_size }}px;
+                      font-weight: {{ block.settings.heading_font_weight }};
+                      line-height: {{ block.settings.heading_line_height }};
+                      letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+                      margin-top: {{ block.settings.heading_margin_top }}px;
+                      margin-bottom: {{ block.settings.heading_margin_bottom }}px;
+                      --supplement-heading-size-mobile: {{ block.settings.heading_font_size_mobile }}px;
+                    "
+                  >
+                    {{ block.settings.heading | escape }}
+                  </h3>
+                {% endif %}
+
+                <div class="product-ingredients-nutrition__supplement-facts-content">
+                  {% if product.metafields.custom.serving_size_text != blank %}
+                    <p 
+                      class="product-ingredients-nutrition__supplement-text"
+                      style="
+                        color: {{ block.settings.text_color }};
+                        font-size: {{ block.settings.text_font_size }}px;
+                        font-weight: {{ block.settings.text_font_weight }};
+                        line-height: {{ block.settings.text_line_height }};
+                        letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                        margin-top: {{ block.settings.text_margin_top }}px;
+                        margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                        --supplement-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                      "
+                    >
+                      {{ product.metafields.custom.serving_size_text | escape }}
+                    </p>
+                  {% endif %}
+
+                  {% if product.metafields.custom.serving_per_container != blank %}
+                    <p 
+                      class="product-ingredients-nutrition__supplement-text"
+                      style="
+                        color: {{ block.settings.text_color }};
+                        font-size: {{ block.settings.text_font_size }}px;
+                        font-weight: {{ block.settings.text_font_weight }};
+                        line-height: {{ block.settings.text_line_height }};
+                        letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                        margin-top: {{ block.settings.text_margin_top }}px;
+                        margin-bottom: {{ block.settings.text_margin_bottom }}px;
+                        --supplement-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                      "
+                    >
+                      {{ product.metafields.custom.serving_per_container | escape }}
+                    </p>
+                  {% endif %}
+                </div>
+              </div>
+            {% elsif block.type == 'label' %}
+              <div 
+                class="product-ingredients-nutrition__label-block"
+                {{ block.shopify_attributes }}
+                style="
+                  margin-top: {{ block.settings.block_margin_top }}px;
+                  margin-bottom: {{ block.settings.block_margin_bottom }}px;
+                  --label-gap: {{ block.settings.label_gap }}px;
+                  --label-border-color: {{ block.settings.border_color }};
+                "
+              >
+                {% comment %} Top Text (0% DV) {% endcomment %}
+                {% if product.metafields.custom.supplementary_top_text != blank %}
+                  <div 
+                    class="product-ingredients-nutrition__label-top-text"
+                    style="
+                      color: {{ block.settings.top_text_color }};
+                      font-size: {{ block.settings.top_text_font_size }}px;
+                      font-weight: {{ block.settings.top_text_font_weight }};
+                      line-height: {{ block.settings.top_text_line_height }};
+                      letter-spacing: {{ block.settings.top_text_letter_spacing }}px;
+                      --label-top-text-size-mobile: {{ block.settings.top_text_font_size_mobile }}px;
+                    "
+                  >
+                    {{ product.metafields.custom.supplementary_top_text | escape }}
+                  </div>
+                {% endif %}
+
+                {% comment %} Label Rows {% endcomment %}
+                {% assign label_entries = product.metafields.custom.supplementary_facts_label.value %}
+                {% if label_entries != blank and label_entries.size > 0 %}
+                  <div class="product-ingredients-nutrition__label-rows">
+                    {% for entry in label_entries %}
+                      <div 
+                        class="product-ingredients-nutrition__label-row"
+                        style="
+                          color: {{ block.settings.text_color }};
+                          font-size: {{ block.settings.text_font_size }}px;
+                          font-weight: {{ block.settings.text_font_weight }};
+                          line-height: {{ block.settings.text_line_height }};
+                          letter-spacing: {{ block.settings.text_letter_spacing }}px;
+                          --label-text-size-mobile: {{ block.settings.text_font_size_mobile }}px;
+                        "
+                      >
+                        <span class="product-ingredients-nutrition__label-title">{{ entry.title | escape }}</span>
+                        <span class="product-ingredients-nutrition__label-size">{{ entry.size | escape }}</span>
+                        <span class="product-ingredients-nutrition__label-percentage">{{ entry.percentage | escape }}</span>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-ingredients-nutrition {
+    position: relative;
+    padding: {{ section.settings.section_padding_top }}px 0 {{ section.settings.section_padding_bottom }}px;
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom }}px;
+    font-family: SofiaPro, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .product-ingredients-nutrition__container {
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ section.settings.container_padding_horizontal }}px;
+  }
+
+  .product-ingredients-nutrition__video-wrapper {
+    margin-bottom: {{ section.settings.video_margin_bottom }}px;
+  }
+
+  .product-ingredients-nutrition__video {
+    position: relative;
+    width: 100%;
+    padding-bottom: {{ section.settings.video_aspect_ratio }}%;
+    overflow: hidden;
+    border-radius: {{ section.settings.video_border_radius }}px;
+  }
+
+  .product-ingredients-nutrition__video-element {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-ingredients-nutrition__video--mobile {
+    display: none;
+  }
+
+  .product-ingredients-nutrition__video-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+  }
+
+  .product-ingredients-nutrition__video-thumbnail.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .product-ingredients-nutrition__thumbnail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-ingredients-nutrition__play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    transition: transform 0.2s ease;
+  }
+
+  .product-ingredients-nutrition__play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .product-ingredients-nutrition__video-placeholder {
+    width: 100%;
+    padding-bottom: {{ section.settings.video_aspect_ratio }}%;
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ section.settings.video_border_radius }}px;
+  }
+
+  .product-ingredients-nutrition__video-placeholder .product-ingredients-nutrition__thumbnail-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .product-ingredients-nutrition__content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    width: 100%;
+  }
+
+  .product-ingredients-nutrition__column {
+    flex: 1;
+    min-width: 0;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  .product-ingredients-nutrition__column--left,
+  .product-ingredients-nutrition__column--right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .product-ingredients-nutrition__metafield-content {
+    width: 100%;
+    max-width: unset!important;
+    margin: 0!important;
+}
+
+ul.product-ingredients-nutrition__list {
+    max-width: unset;
+    padding-left: 20px;
+}
+
+  .product-ingredients-nutrition__title {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__subheading {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__subheading p {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__subheading p + p {
+    margin-top: 1em;
+  }
+
+  .product-ingredients-nutrition__metafield {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__metafield p {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__metafield p + p {
+    margin-top: 1em;
+  }
+
+  .product-ingredients-nutrition__list {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: disc;
+  }
+
+  .product-ingredients-nutrition__list li {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .product-ingredients-nutrition__ingredients {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-desktop, 4), 1fr);
+    gap: var(--gap, 24px);
+    align-items: start;
+  }
+
+  .product-ingredients-nutrition__ingredient-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .product-ingredients-nutrition__ingredient-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50px;
+  }
+
+  .product-ingredients-nutrition__ingredient-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    max-width: 100%;
+  }
+
+  .product-ingredients-nutrition__ingredient-title {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__text {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__text p {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__text p + p {
+    margin-top: 1em;
+  }
+
+  .product-ingredients-nutrition__supplement-facts {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__supplement-facts-heading {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__supplement-facts-content {
+    margin: 0;
+  }
+
+  .product-ingredients-nutrition__supplement-text {
+    margin: 0;
+  }
+
+  /* Label Block Styles */
+  .product-ingredients-nutrition__label-block {
+    width: 100%;
+  }
+
+  .product-ingredients-nutrition__label-top-text {
+    text-align: right;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--label-border-color, #E0E0E0);
+    margin-bottom: var(--label-gap, 0px);
+  }
+
+  .product-ingredients-nutrition__label-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--label-gap, 0px);
+  }
+
+  .product-ingredients-nutrition__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--label-border-color, #E0E0E0);
+  }
+
+  .product-ingredients-nutrition__label-title {
+    flex: 1;
+    text-align: left;
+  }
+
+  .product-ingredients-nutrition__label-size {
+    flex: 1;
+    text-align: center;
+  }
+
+  .product-ingredients-nutrition__label-percentage {
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 60px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .product-ingredients-nutrition__container {
+      padding: 0 30px !important;
+    }
+  }
+
+  /* Responsive styles */
+  @media screen and (max-width: 768px) {
+    .product-ingredients-nutrition {
+      padding: {{ section.settings.section_padding_top_mobile }}px 0 {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+
+    .product-ingredients-nutrition__container {
+      padding: 0 {{ section.settings.container_padding_horizontal_mobile }}px;
+    }
+
+    .product-ingredients-nutrition__content {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .product-ingredients-nutrition__column {
+      flex: 1 1 100%;
+    }
+
+    .product-ingredients-nutrition__video--desktop {
+      display: none;
+    }
+
+    .product-ingredients-nutrition__video--mobile {
+      display: block;
+    }
+
+    .product-ingredients-nutrition__video-placeholder--mobile {
+      display: block;
+    }
+
+    .product-ingredients-nutrition__title {
+      font-size: var(--title-font-size-mobile, 32px) !important;
+    }
+
+    .product-ingredients-nutrition__subheading {
+      font-size: var(--subheading-font-size-mobile, 16px) !important;
+    }
+
+    .product-ingredients-nutrition__metafield {
+      font-size: var(--metafield-font-size-mobile, 16px) !important;
+    }
+
+    .product-ingredients-nutrition__ingredients-grid {
+      grid-template-columns: repeat(var(--columns-mobile, 2), 1fr) !important;
+    }
+
+    .product-ingredients-nutrition__ingredient-title {
+      font-size: var(--ingredient-text-size-mobile, 14px) !important;
+    }
+
+    .product-ingredients-nutrition__text {
+      font-size: var(--text-font-size-mobile, 14px) !important;
+    }
+
+    .product-ingredients-nutrition__supplement-facts-heading {
+      font-size: var(--supplement-heading-size-mobile, 24px) !important;
+    }
+
+    .product-ingredients-nutrition__supplement-text {
+      font-size: var(--supplement-text-size-mobile, 14px) !important;
+    }
+
+    .product-ingredients-nutrition__label-top-text {
+      font-size: var(--label-top-text-size-mobile, 12px) !important;
+    }
+
+    .product-ingredients-nutrition__label-row {
+      font-size: var(--label-text-size-mobile, 12px) !important;
+      padding: 10px 0;
+    }
+
+    .product-ingredients-nutrition__label-percentage {
+      min-width: 40px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var sectionId = '{{ section.id }}';
+    var videoThumbnails = document.querySelectorAll('#shopify-section-' + sectionId + ' .product-ingredients-nutrition__video-thumbnail');
+    
+    videoThumbnails.forEach(function(thumbnail) {
+      thumbnail.addEventListener('click', function() {
+        var videoWrapper = this.closest('.product-ingredients-nutrition__video');
+        var videoElement = videoWrapper.querySelector('.product-ingredients-nutrition__video-element');
+        
+        if (videoElement) {
+          this.classList.add('hidden');
+          videoElement.play();
+        }
+      });
+    });
+
+    var videoElements = document.querySelectorAll('#shopify-section-' + sectionId + ' .product-ingredients-nutrition__video-element');
+    videoElements.forEach(function(video) {
+      video.addEventListener('play', function() {
+        var thumbnail = this.closest('.product-ingredients-nutrition__video').querySelector('.product-ingredients-nutrition__video-thumbnail');
+        if (thumbnail) {
+          thumbnail.classList.add('hidden');
+        }
+      });
+    });
+
+    // Parse and render JSON metafield
+    function renderMetafield() {
+      var metafieldContainers = document.querySelectorAll('#shopify-section-' + sectionId + ' .product-ingredients-nutrition__metafield');
+      metafieldContainers.forEach(function(container) {
+        var jsonAttr = container.getAttribute('data-metafield-json');
+        var contentDiv = container.querySelector('.product-ingredients-nutrition__metafield-content');
+        
+        if (!jsonAttr || !contentDiv) {
+          return;
+        }
+        
+        try {
+          // Clean the string - replace Ruby hash syntax and HTML entities
+          // First replace HTML entity version of =>, then decode other entities, then replace => if still present
+          var cleanedJson = jsonAttr
+            .replace(/=&gt;/g, ':')  // Replace HTML entity version first
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, '&')
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/=>/g, ':');     // Replace any remaining => (decoded version)
+          
+          console.log('Cleaned JSON:', cleanedJson);
+          
+          // Parse the JSON
+          var data = JSON.parse(cleanedJson);
+          
+          console.log('Parsed data:', data);
+          
+          // Check if it's the expected structure
+          if (data && data.type === 'root' && data.children && data.children.length > 0) {
+            var list = data.children[0];
+            if (list && list.type === 'list' && list.children && list.children.length > 0) {
+              // Create the list
+              var ul = document.createElement('ul');
+              ul.className = 'product-ingredients-nutrition__list';
+              
+              // Process each list item
+              list.children.forEach(function(listItem) {
+                if (listItem && listItem.type === 'list-item' && listItem.children) {
+                  var li = document.createElement('li');
+                  
+                  // Process each child node in the list item
+                  listItem.children.forEach(function(textNode) {
+                    if (textNode && textNode.type === 'text' && textNode.value) {
+                      li.appendChild(document.createTextNode(textNode.value));
+                    } else if (textNode && textNode.type === 'link') {
+                      var link = document.createElement('a');
+                      link.href = textNode.url || '#';
+                      if (textNode.children && textNode.children.length > 0 && textNode.children[0].value) {
+                        link.textContent = textNode.children[0].value;
+                      }
+                      li.appendChild(link);
+                    }
+                  });
+                  
+                  // Only add if there's content
+                  if (li.childNodes.length > 0) {
+                    ul.appendChild(li);
+                  }
+                }
+              });
+              
+              // Replace content with the list
+              if (ul.childNodes.length > 0) {
+                contentDiv.innerHTML = '';
+                contentDiv.appendChild(ul);
+                console.log('List rendered successfully with', ul.childNodes.length, 'items');
+              } else {
+                console.warn('No list items created');
+              }
+            }
+          }
+        } catch (e) {
+          console.error('Error parsing metafield JSON:', e);
+          console.error('Original JSON string:', jsonAttr);
+        }
+      });
+    }
+    
+    // Run when DOM is ready
+    function initMetafield() {
+      renderMetafield();
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMetafield);
+    } else {
+      initMetafield();
+    }
+    
+    // Also run after delays to ensure section is rendered
+    setTimeout(initMetafield, 100);
+    setTimeout(initMetafield, 500);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ingredients & Nutrition",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "video",
+      "id": "video_file",
+      "label": "Video file (Desktop)",
+      "info": "Upload MP4 video file for desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_thumbnail",
+      "label": "Video thumbnail (Desktop)",
+      "info": "Thumbnail image shown before video plays"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Video autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Video loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "Video muted",
+      "default": false
+    },
+    {
+      "type": "video",
+      "id": "mobile_video_file",
+      "label": "Video file (Mobile)",
+      "info": "Upload MP4 video file for mobile devices"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_video_thumbnail",
+      "label": "Video thumbnail (Mobile)",
+      "info": "Thumbnail image shown before video plays on mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_video_autoplay",
+      "label": "Mobile video autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_video_loop",
+      "label": "Mobile video loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_video_muted",
+      "label": "Mobile video muted",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container max width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "container_padding_horizontal",
+      "label": "Container padding horizontal",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "container_padding_horizontal_mobile",
+      "label": "Container padding horizontal (Mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section padding top (Mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section padding bottom (Mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "Section margin top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "Section margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_start",
+      "label": "Background gradient start",
+      "default": "#E8EBFF"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_end",
+      "label": "Background gradient end",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Video Display Settings"
+    },
+    {
+      "type": "range",
+      "id": "video_margin_bottom",
+      "label": "Video margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "video_aspect_ratio",
+      "label": "Video aspect ratio",
+      "options": [
+        {
+          "value": "42.86",
+          "label": "21:9 (Ultrawide)"
+        },
+        {
+          "value": "56.25",
+          "label": "16:9 (Standard)"
+        },
+        {
+          "value": "75",
+          "label": "4:3 (Classic)"
+        },
+        {
+          "value": "100",
+          "label": "1:1 (Square)"
+        },
+        {
+          "value": "133.33",
+          "label": "3:4 (Portrait)"
+        },
+        {
+          "value": "177.78",
+          "label": "9:16 (Vertical)"
+        }
+      ],
+      "default": "56.25"
+    },
+    {
+      "type": "range",
+      "id": "video_border_radius",
+      "label": "Video border radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Title Settings"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ingredients & Nutrition"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#121212"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size",
+          "label": "Title font size",
+          "min": 24,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_mobile",
+          "label": "Title font size (Mobile)",
+          "min": 20,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "default": 32
+        },
+        {
+          "type": "number",
+          "id": "title_font_weight",
+          "label": "Title font weight (100-900)",
+          "default": 700
+        },
+        {
+          "type": "text",
+          "id": "title_line_height",
+          "label": "Title line height",
+          "default": "1.2"
+        },
+        {
+          "type": "range",
+          "id": "title_letter_spacing",
+          "label": "Title letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "title_margin_top",
+          "label": "Title margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "title_margin_bottom",
+          "label": "Title margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "header",
+          "content": "Subheading Settings"
+        },
+        {
+          "type": "richtext",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "<p>Lactobacillus sakei proBio65, microcrystalline cellulose, dextrose anhydrous.</p>"
+        },
+        {
+          "type": "color",
+          "id": "subheading_color",
+          "label": "Subheading color",
+          "default": "#666666"
+        },
+        {
+          "type": "range",
+          "id": "subheading_font_size",
+          "label": "Subheading font size",
+          "min": 14,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "type": "range",
+          "id": "subheading_font_size_mobile",
+          "label": "Subheading font size (Mobile)",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "number",
+          "id": "subheading_font_weight",
+          "label": "Subheading font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "subheading_line_height",
+          "label": "Subheading line height",
+          "default": "1.5"
+        },
+        {
+          "type": "range",
+          "id": "subheading_letter_spacing",
+          "label": "Subheading letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "subheading_margin_top",
+          "label": "Subheading margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "subheading_margin_bottom",
+          "label": "Subheading margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "metafield",
+      "name": "Metafield",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Text Settings"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#333333"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font size",
+          "min": 12,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "label": "Font size (Mobile)",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "number",
+          "id": "font_weight",
+          "label": "Font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "line_height",
+          "label": "Line height",
+          "default": "1.6"
+        },
+        {
+          "type": "range",
+          "id": "letter_spacing",
+          "label": "Letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "ingredients",
+      "name": "Ingredients",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Layout Settings"
+        },
+        {
+          "type": "range",
+          "id": "columns_desktop",
+          "label": "Column count on desktop",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "columns_mobile",
+          "label": "Column count on mobile",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "spacing_top",
+          "label": "Top spacing",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "spacing_bottom",
+          "label": "Bottom spacing",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Image Settings"
+        },
+        {
+          "type": "range",
+          "id": "image_size",
+          "label": "Image size",
+          "min": 40,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "default": 80
+        },
+        {
+          "type": "header",
+          "content": "Text Settings"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#333333"
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "text_font_size_mobile",
+          "label": "Text font size (Mobile)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "number",
+          "id": "text_font_weight",
+          "label": "Text font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "text_line_height",
+          "label": "Text line height",
+          "default": "1.4"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "label": "Text letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "text_margin_top",
+          "label": "Text margin top",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "text_margin_bottom",
+          "label": "Text margin bottom",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Text Settings"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>17 billion total CFU of Lactobacillus sakei at time of manufacture. Lab tested and verified.</p>"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#333333"
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "text_font_size_mobile",
+          "label": "Text font size (Mobile)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "number",
+          "id": "text_font_weight",
+          "label": "Text font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "text_line_height",
+          "label": "Text line height",
+          "default": "1.5"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "label": "Text letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "text_margin_top",
+          "label": "Text margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "text_margin_bottom",
+          "label": "Text margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "supplement_facts",
+      "name": "Supplement Facts",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Heading Settings"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Supplement Facts"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading color",
+          "default": "#121212"
+        },
+        {
+          "type": "range",
+          "id": "heading_font_size",
+          "label": "Heading font size",
+          "min": 20,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "heading_font_size_mobile",
+          "label": "Heading font size (Mobile)",
+          "min": 18,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "default": 32
+        },
+        {
+          "type": "number",
+          "id": "heading_font_weight",
+          "label": "Heading font weight (100-900)",
+          "default": 700
+        },
+        {
+          "type": "text",
+          "id": "heading_line_height",
+          "label": "Heading line height",
+          "default": "1.2"
+        },
+        {
+          "type": "range",
+          "id": "heading_letter_spacing",
+          "label": "Heading letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "heading_margin_top",
+          "label": "Heading margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "heading_margin_bottom",
+          "label": "Heading margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "header",
+          "content": "Text Settings"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#666666"
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "text_font_size_mobile",
+          "label": "Text font size (Mobile)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "number",
+          "id": "text_font_weight",
+          "label": "Text font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "text_line_height",
+          "label": "Text line height",
+          "default": "1.5"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "label": "Text letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "text_margin_top",
+          "label": "Text margin top",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "text_margin_bottom",
+          "label": "Text margin bottom",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "label",
+      "name": "Label",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Block Spacing"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "label": "Block margin top",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "label": "Block margin bottom",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Label Layout"
+        },
+        {
+          "type": "range",
+          "id": "label_gap",
+          "label": "Gap between labels",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border color",
+          "default": "#E0E0E0"
+        },
+        {
+          "type": "header",
+          "content": "Top Text Settings (0% DV)"
+        },
+        {
+          "type": "color",
+          "id": "top_text_color",
+          "label": "Top text color",
+          "default": "#666666"
+        },
+        {
+          "type": "range",
+          "id": "top_text_font_size",
+          "label": "Top text font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "top_text_font_size_mobile",
+          "label": "Top text font size (Mobile)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "number",
+          "id": "top_text_font_weight",
+          "label": "Top text font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "top_text_line_height",
+          "label": "Top text line height",
+          "default": "1.5"
+        },
+        {
+          "type": "range",
+          "id": "top_text_letter_spacing",
+          "label": "Top text letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Label Text Settings"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#333333"
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "text_font_size_mobile",
+          "label": "Text font size (Mobile)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "number",
+          "id": "text_font_weight",
+          "label": "Text font weight (100-900)",
+          "default": 400
+        },
+        {
+          "type": "text",
+          "id": "text_line_height",
+          "label": "Text line height",
+          "default": "1.5"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "label": "Text letter spacing",
+          "min": -2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients & Nutrition",
+      "blocks": [
+        {
+          "type": "content",
+          "settings": {
+            "title": "Ingredients & Nutrition",
+            "subheading": "<p>Lactobacillus sakei proBio65, microcrystalline cellulose, dextrose anhydrous.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

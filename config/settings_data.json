@@ -61,7 +61,7 @@
     "show_cart_note": false,
     "show_add_discount_code": true,
     "drawer_drop_shadow": true,
-    "icon_stroke": "default",
+    "icon_stroke": "thin",
     "input_border_width": 1,
     "inputs_border_radius": 4,
     "popover_border_radius": 14,
@@ -78,7 +78,19 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
+    "social_facebook_url": "#",
+    "social_instagram_url": "#",
+    "social_twitter_url": "#",
+    "social_linkedin_url": "#",
+    "social_youtube_url": "#",
     "content_for_index": [],
+    "blocks": {
+      "11532412952436166569": {
+        "type": "shopify://apps/loox-reviews/blocks/loox-inject/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
@@ -316,9 +328,9 @@
       },
       "scheme-58084d4c-a86e-4d0a-855e-a0966e5043f7": {
         "settings": {
-          "background": "rgba(0,0,0,0)",
-          "foreground_heading": "#000000",
-          "foreground": "#000000",
+          "background": "#ffffff",
+          "foreground_heading": "#121212",
+          "foreground": "#676767",
           "primary": "#000000",
           "primary_hover": "#00000087",
           "border": "#e6e6e6",
@@ -357,7 +369,7 @@
         "settings": {
           "background": "#ffffff",
           "foreground_heading": "#373737",
-          "foreground": "#000000",
+          "foreground": "#ffffff",
           "primary": "#000000",
           "primary_hover": "#000000",
           "border": "#d7dcde",

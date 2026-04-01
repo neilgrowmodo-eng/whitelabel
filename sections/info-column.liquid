@@ -1,5 +1,6 @@
 <section
-  class="info-column"
+  id="shopify-section-{{ section.settings.section_id }}"
+  class="info-column {{ section.settings.custom_class }}"
   data-section-id="{{ section.id }}"
   data-section-type="info-column"
   style="background: {{ section.settings.background_gradient }};"
@@ -26,6 +27,7 @@
         font-weight: {{ section.settings.heading_weight }};
         line-height: {{ section.settings.heading_line_height }};
         letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+        margin-top: {{ section.settings.heading_margin_top }}px;
         margin-bottom: {{ section.settings.heading_margin_bottom }}px;
         text-align: {{ section.settings.text_alignment }};
       ">
@@ -273,7 +275,7 @@
                   position: relative;
                   width: 100%;
                 ">
-                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape }}" width="800" height="auto" loading="lazy" style="
+                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt }}" width="800" height="auto" style="
                     width: 100%;
                     height: auto;
                     display: block;
@@ -339,10 +341,19 @@
                         font-size: {{ section.settings.badge_font_size }}px;
                         font-weight: {{ section.settings.badge_font_weight }};
                         border-radius: {{ section.settings.badge_border_radius }}px;
-                        display: inline-block;
+                        display: flex;
                         letter-spacing: {{ section.settings.badge_letter_spacing }}px;
                         white-space: nowrap;
                       ">
+                      {% if block.settings.badge_icon_1 != blank %}
+                        <img
+                          src="{{ block.settings.badge_icon_1 | image_url: width: 15 }}"
+                          alt=""
+                          width="15"
+                          height="15"
+                          style="width: 15px; height: 15px; object-fit: contain; vertical-align: middle; margin-right: 5px;"
+                        >
+                      {% endif %}
                         {{ block.settings.badge_1_text }}
                       </span>
                     {% endif %}
@@ -577,6 +588,22 @@
   "settings": [
     {
       "type": "header",
+      "content": "Identifier"
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "default": "info-column"
+    },
+    {
+      "type": "text",
+      "id": "section_class",
+      "label": "Section Custom Class",
+      "default": "info-column-class"
+    },
+    {
+      "type": "header",
       "content": "Layout Settings"
     },
     {
@@ -781,6 +808,15 @@
       "max": 10,
       "step": 0.5,
       "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_top",
+      "label": "Heading Margin Top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
     },
     {
       "type": "range",
@@ -1646,6 +1682,12 @@
           "id": "badge_1_text_color",
           "label": "Badge 1 Text Color",
           "default": "#ffffff"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_icon_1",
+          "label": "Badge Icon",
+          "info": "Optional icon to display in badges"
         },
         {
           "type": "text",

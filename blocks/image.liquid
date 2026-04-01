@@ -31,6 +31,11 @@
 {% capture image_border_style %}
   --ratio: {{ ratio }};
   {% render 'border-override', settings: block_settings %}
+  {% if block_settings.image_position %}
+    position: absolute;
+    left: {{ block_settings.image_position_x }};
+    top: {{ block_settings.image_position_y }};
+  {% endif %}
 {% endcapture %}
 
 {% liquid
@@ -178,6 +183,24 @@
         }
       ],
       "default": "fill"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_position",
+      "label": "Absolute Image position",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "image_position_x",
+      "label": "Image position X",
+      "visible_if": "{{ block.settings.image_position == true }}"
+    },
+    {
+      "type": "text",
+      "id": "image_position_y",
+      "label": "Image position Y",
+      "visible_if": "{{ block.settings.image_position == true }}"
     },
     {
       "type": "range",

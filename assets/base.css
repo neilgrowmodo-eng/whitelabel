@@ -2530,7 +2530,7 @@ form.payment-terms {
 /* Custom Typography style */
 .custom-typography,
 .custom-typography > * {
-  font-family: var(--font-family);
+  font-family:  'SofiaPro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   font-weight: var(--font-weight);
   text-transform: var(--text-transform);
   text-wrap: var(--text-wrap);

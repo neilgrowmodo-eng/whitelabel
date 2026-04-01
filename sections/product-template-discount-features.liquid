@@ -1,0 +1,680 @@
+<section
+  class="product-template-discount-features"
+  data-section-id="{{ section.id }}"
+  data-section-type="product-template-discount-features"
+  style="
+    background: linear-gradient(180deg, {{ section.settings.bg_color_start }} 0%, {{ section.settings.bg_color_end }} 100%);
+  "
+>
+  <div class="product-template-discount-features__container">
+    <div class="product-template-discount-features__header">
+      {% if section.settings.subheading != blank %}
+        <p class="product-template-discount-features__subheading" style="color: {{ section.settings.subheading_color }};">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="product-template-discount-features__heading" style="color: {{ section.settings.heading_color }};">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      <div class="product-template-discount-features__grid">
+        {% for block in section.blocks %}
+          <div class="product-template-discount-features__item" {{ block.shopify_attributes }}>
+            {% if block.settings.icon != blank %}
+            <div class="product-template-discount-features__icon">
+              {% if block.settings.icon != blank %}
+                <img
+                  src="{{ block.settings.icon | image_url: width: 120 }}"
+                  alt="{{ block.settings.icon.alt | escape }}"
+                  width="120"
+                  height="120"
+                  class="product-template-discount-features__icon-img"
+                  loading="{% if request.design_mode %}eager{% else %}lazy{% endif %}"
+                >
+              {% endif %}
+            </div>
+            {% else %}
+              <div class="product-template-discount-features__icon-placeholder">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="30" r="28" stroke="{{ section.settings.icon_placeholder_color }}" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M30 20V40M20 30H40" stroke="{{ section.settings.icon_placeholder_color }}" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            {% endif %}
+            
+            {% if block.settings.title != blank %}
+              <h3 class="product-template-discount-features__item-title" style="color: {{ section.settings.item_title_color }};">
+                {{ block.settings.title | escape }}
+              </h3>
+            {% endif %}
+            
+            {% if block.settings.description != blank %}
+              <p class="product-template-discount-features__item-description" style="color: {{ section.settings.item_description_color }};">
+                {{ block.settings.description | escape }}
+              </p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+      <div class="product-template-discount-features__button-wrapper">
+        <a 
+          href="{{ section.settings.button_link }}" 
+          class="product-template-discount-features__btn"
+          style="
+            background-color: {{ section.settings.button_bg_color }};
+            color: {{ section.settings.button_text_color }};
+          "
+        >
+          {{ section.settings.button_text | escape }}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: 8px;">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .product-template-discount-features {
+    position: relative;
+    padding: {{ section.settings.section_padding_top }}px 0 {{ section.settings.section_padding_bottom }}px;
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom }}px;
+    font-family: SofiaPro, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  
+  .product-template-discount-features__container {
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ section.settings.container_padding_horizontal }}px;
+  }
+  
+  .product-template-discount-features__header {
+    text-align: center;
+    margin-bottom: {{ section.settings.header_margin_bottom }}px;
+  }
+  
+  .product-template-discount-features__subheading {
+    margin: 0 0 12px;
+    font-size: {{ section.settings.subheading_font_size }}px;
+    font-weight: {{ section.settings.subheading_font_weight }};
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  
+  .product-template-discount-features__heading {
+    margin: 0;
+    font-size: {{ section.settings.heading_font_size }}px;
+    font-weight: {{ section.settings.heading_font_weight }};
+    line-height: 1.2;
+  }
+  
+  .product-template-discount-features__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.grid_columns }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    margin-bottom: {{ section.settings.grid_margin_bottom }}px;
+  }
+  
+  .product-template-discount-features__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: {{ section.settings.item_padding }}px;
+    background-color: {{ section.settings.item_bg_color }};
+    border-radius: {{ section.settings.item_border_radius }}px;
+  }
+  
+  .product-template-discount-features__icon,
+  .product-template-discount-features__icon-placeholder {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    margin-bottom: {{ section.settings.icon_margin_bottom }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ section.settings.icon_bg_color }};
+    border-radius: 50%;
+  }
+  
+  .product-template-discount-features__icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  .product-template-discount-features__icon-placeholder svg {
+    opacity: 0.3;
+  }
+  
+  .product-template-discount-features__item-title {
+    margin: 0 0 {{ section.settings.item_title_margin_bottom }}px;
+    font-size: {{ section.settings.item_title_font_size }}px;
+    font-weight: {{ section.settings.item_title_font_weight }};
+    line-height: 1.3;
+  }
+  
+  .product-template-discount-features__item-description {
+    margin: 0;
+    font-size: {{ section.settings.item_description_font_size }}px;
+    font-weight: {{ section.settings.item_description_font_weight }};
+    line-height: 1.5;
+  }
+  
+  .product-template-discount-features__button-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .product-template-discount-features__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    font-weight: {{ section.settings.button_font_weight }};
+    font-size: {{ section.settings.button_font_size }}px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    transition: opacity 0.2s ease;
+  }
+  
+  .product-template-discount-features__btn:hover {
+    opacity: 0.85;
+  }
+  
+  /* Responsive styles */
+  @media screen and (max-width: 1024px) {
+    .product-template-discount-features__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .product-template-discount-features {
+      padding: {{ section.settings.section_padding_top | divided_by: 1.5 }}px 0 {{ section.settings.section_padding_bottom | divided_by: 1.5 }}px;
+    }
+    
+    .product-template-discount-features__container {
+      padding: 0 24px;
+    }
+    
+    .product-template-discount-features__subheading {
+      font-size: {{ section.settings.subheading_font_size | times: 0.85 }}px;
+    }
+    
+    .product-template-discount-features__heading {
+      font-size: {{ section.settings.heading_font_size | times: 0.7 }}px;
+    }
+    
+    .product-template-discount-features__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    
+    .product-template-discount-features__item {
+      padding: {{ section.settings.item_padding | times: 0.75 }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Discount Features",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe & Save"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Lanto Sinus Biggest Discount"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container max width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "container_padding_horizontal",
+      "label": "Container padding horizontal",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "Section margin top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "Section margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "grid_columns",
+      "label": "Number of columns (desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Gap between items",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "grid_margin_bottom",
+      "label": "Grid margin bottom",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_start",
+      "label": "Background gradient start",
+      "default": "#E8EBFF"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_end",
+      "label": "Background gradient end",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Subheading Settings"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "label": "Subheading font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "subheading_font_weight",
+      "label": "Subheading font weight (100-900)",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "number",
+      "id": "heading_font_weight",
+      "label": "Heading font weight (100-900)",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Feature Item Settings"
+    },
+    {
+      "type": "color",
+      "id": "item_bg_color",
+      "label": "Item background color",
+      "default": "rgba(255, 255, 255, 0)"
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Item padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "item_border_radius",
+      "label": "Item border radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon background color",
+      "default": "#F5F6FF"
+    },
+    {
+      "type": "color",
+      "id": "icon_placeholder_color",
+      "label": "Icon placeholder color",
+      "default": "#CCCCCC"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_bottom",
+      "label": "Icon margin bottom",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Item Title Settings"
+    },
+    {
+      "type": "color",
+      "id": "item_title_color",
+      "label": "Item title color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "item_title_font_size",
+      "label": "Item title font size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "item_title_font_weight",
+      "label": "Item title font weight (100-900)",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "item_title_margin_bottom",
+      "label": "Item title margin bottom",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Item Description Settings"
+    },
+    {
+      "type": "color",
+      "id": "item_description_color",
+      "label": "Item description color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "item_description_font_size",
+      "label": "Item description font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "item_description_font_weight",
+      "label": "Item description font weight (100-900)",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background color",
+      "default": "#4FC3F7"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "button_font_weight",
+      "label": "Button font weight (100-900)",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button padding vertical",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button padding horizontal",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Lorem ipsum dolor sit amet"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Discount Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Save $$$",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Free Shipping",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Flexible",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

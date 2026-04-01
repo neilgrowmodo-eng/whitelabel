@@ -57,6 +57,15 @@
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
+    {% if block_settings.enable_custom_text_weight %}
+      --font-weight: {{ block_settings.text_font_weight }};
+    {% endif %}
+    {% if block_settings.enable_custom_letter_spacing %}
+      --letter-spacing: {{ block_settings.text_letter_spacing_custom }}px;
+    {% endif %}
+    {% if block_settings.enable_custom_text_color %}
+      --color: {{ block_settings.text_color_custom }};
+    {% endif %}
     --width: {{ text_width }};
     --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
     {% if text_width == "100%" %}

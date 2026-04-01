@@ -31,6 +31,8 @@
       border-width: {{ block_settings.button_border_width }}px;
       border-style: solid;
       border-radius: {{ block_settings.button_border_radius }}%;
+      font-size: {{ block_settings.font_size }}px;
+      padding: {{ block_settings.button_padding_y }}px {{ block_settings.button_padding_x }}px !important;
     {% endunless %}
   "
   {%- if block_settings.open_in_new_tab -%}
