@@ -866,7 +866,7 @@
   },
   "content": {
     "background_video": "배경 비디오",
-    "describe_the_video_for": "화면 읽기 프로그램을 사용하는 고객을 위해 비디오에 대해 설명하세요. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
+    "describe_the_video_for": "스크린리더를 사용하는 고객에게 슬라이드 쇼를 설명합니다. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "너비는 모바일에 맞게 자동으로 최적화됩니다.",
     "advanced": "고급",
     "background_image": "배경 이미지",
@@ -1070,7 +1070,7 @@
     "when_will_order_arrive": "주문한 상품은 언제 도착하나요?",
     "where_are_products_made": "제품은 어디에서 제조되나요?",
     "trending_now": "인기 급상승",
-    "shop_the_look": "<h2>Shop the look</h2>",
+    "shop_the_look": "<h2>전체 스타일 구매하기</h2>",
     "bestsellers": "베스트셀러",
     "featured_collection": "추천 컬렉션",
     "new_arrivals": "신상품"

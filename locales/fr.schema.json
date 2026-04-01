@@ -269,7 +269,7 @@
     "secondary_font": "Police secondaire",
     "tertiary_font": "Police tertiaire",
     "columns": "Colonnes",
-    "items_to_show": "Articles à afficher",
+    "items_to_show": "Éléments à afficher",
     "layout": "Mise en page",
     "layout_type": "Type",
     "show_grid_layout_selector": "Afficher le sélecteur de mise en page en grille",
@@ -866,7 +866,7 @@
   },
   "content": {
     "background_video": "Vidéo de fond",
-    "describe_the_video_for": "Décrivez la vidéo pour les clients qui utilisent des lecteurs d’écran. [En savoir plus](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
+    "describe_the_video_for": "Décrivez la vidéo pour les clients utilisant des lecteurs d’écran. [En savoir plus](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "La largeur est automatiquement optimisée pour les appareils mobiles.",
     "advanced": "Avancé",
     "background_image": "Image de fond",

@@ -677,7 +677,7 @@
     "sentence": "Zin",
     "solid": "Effen",
     "space_between": "Ruimte tussen",
-    "square": "Vierkant",
+    "square": "Square",
     "uppercase": "Hoofdletters",
     "circle": "Cirkel",
     "swatches": "Stalen",
@@ -866,7 +866,7 @@
   },
   "content": {
     "background_video": "Achtergrondvideo",
-    "describe_the_video_for": "Beschrijf de video voor klanten die schermlezers gebruiken. [Meer informatie](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
+    "describe_the_video_for": "Geef een beschrijving van de video voor klanten die schermlezers gebruiken. [Meer informatie](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "Breedte wordt automatisch geoptimaliseerd voor mobiel.",
     "advanced": "Geavanceerd",
     "background_image": "Achtergrondafbeelding",

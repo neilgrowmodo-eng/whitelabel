@@ -20,7 +20,7 @@
     endif
   endif
 
-  assign alt_text_fallback = shop.name | escape | append: ' ' | append: 'accessibility.home' | t
+  assign alt_text_fallback = 'accessibility.home_logo_alt' | t: store_name: shop.name
 %}
 
 {% comment %}

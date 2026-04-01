@@ -52,6 +52,7 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
 
+  # theme-check-disable UniqueStaticBlockId
   capture menu
     content_for 'block', type: '_header-menu', id: 'header-menu'
   endcapture
@@ -63,6 +64,7 @@
   capture navigation_bar
     content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'navigation_bar', transparent: transparent
   endcapture
+  # theme-check-enable UniqueStaticBlockId
 
   capture actions
     render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section

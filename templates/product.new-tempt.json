@@ -293,7 +293,7 @@
             "title_color": "#000000",
             "title_size": 32,
             "title_size_mobile": 24,
-            "title_weight": "700",
+            "title_weight": "300",
             "title_transform": "none",
             "line_height": 1.2,
             "letter_spacing": 0,
@@ -480,7 +480,7 @@
       ],
       "name": "Product Module Custom",
       "settings": {
-        "max_width": 1200,
+        "max_width": 1340,
         "image_position": "left",
         "section_padding_top": 40,
         "section_padding_bottom": 40,
